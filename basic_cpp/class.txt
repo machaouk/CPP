@@ -1,0 +1,201 @@
+
+
+#include <iostream>
+
+struct Date
+{
+    // here are our member variables
+    int year {};
+    int month {};
+    int day {};
+};
+void print(const Date& date)
+{
+    // member variables accessed using member selection operator (.)
+    std::cout << date.year << '/' << date.month << '/' << date.day;
+}
+int main()
+{
+    Date today { 2020, 10, 14 }; // aggregate initialize our struct
+
+    today.day = 16; // member variables accessed using member selection operator (.)
+    print(today);   // non-member function accessed using normal calling convention
+
+    return 0;
+}
+In addition to having member variables, class types (which includes structs, classes, and unions) can also have their own functions! Functions that belong to a class type are called member functions.
+
+// Member function version
+#include <iostream>
+
+struct Date
+{
+    int year {};
+    int month {};
+    int day {};
+
+    void print() // defines a member function named print
+    {
+        std::cout << year << '/' << month << '/' << day;
+    }
+};
+
+int main()
+{
+    Date today { 2020, 10, 14 }; // aggregate initialize our struct
+
+    today.day = 16; // member variables accessed using member selection operator (.)
+    today.print();  // member functions also accessed using member selection operator (.)
+
+    return 0;
+}
+
+#include <iostream>
+#include <string>
+
+struct Person
+{
+    std::string name{};
+    int age{};
+
+    void kisses(const Person& person)
+    {
+        std::cout << name << " kisses " << person.name << '\n';
+    }
+};
+
+int main()
+{
+    Person joe{ "Joe", 29 };
+    Person kate{ "Kate", 27 };
+
+    joe.kisses(kate);
+
+    return 0;
+}
+Without a member function, we would have written kisses(joe, kate). With a member function, we write joe.kisses(kate). Note how much better the latter reads, and how it makes clear exactly which object is initiating the action and which is in support.
+
+
+
+
+#include <iostream>
+struct Date
+{
+    int year {};
+    int month {};
+    int day {};
+
+    void print()
+    {
+        std::cout << year << '/' << month << '/' << day;
+    }
+};
+int main()
+{
+    const Date today { 2020, 10, 14 }; // const
+
+    today.print();  // compile error: can't call non-const member function
+
+    return 0;
+}
+
+
+#include <iostream>
+struct Date
+{
+    int year {};
+    int month {};
+    int day {};
+
+    void print() const // now a const member function
+    {
+        std::cout << year << '/' << month << '/' << day;
+    }
+};
+int main()
+{
+    const Date today { 2020, 10, 14 }; // const
+
+    today.print();  // ok: const object can call const member function
+
+    return 0;
+}
+
+
+Public and private members:
+
+Members that have the public access level are called public members. Public members are members of a class type that do not have any restrictions on how they can be accessed.
+
+Members that have the private access level are called private members. Private members are members of a class type that can only be accessed by other members of the same class.
+
+The members of a class are private by default. Private members can be accessed by other members of the class, but can not be accessed by the public.
+A class with private members is no longer an aggregate, and therefore can no longer use aggregate initialization.
+
+______________________________________________________________
+
+Access functions: come in two flavors: getters and setters. Getters (also sometimes called accessors) are public member functions that return the value of a private member variable. Setters (also sometimes called mutators) are public member functions that set the value of a private member variable.
+
+#include <iostream>
+class Date
+{
+private:
+    int m_year { 2020 };
+    int m_month { 10 };
+    int m_day { 14 };
+
+public:
+    void print()
+    {
+        std::cout << m_year << '/' << m_month << '/' << m_day << '\n';
+    }
+
+    int getYear() const { return m_year; }        // getter for year
+    void setYear(int year) { m_year = year; }     // setter for year
+
+    int getMonth() const  { return m_month; }     // getter for month
+    void setMonth(int month) { m_month = month; } // setter for month
+
+    int getDay() const { return m_day; }          // getter for day
+    void setDay(int day) { m_day = day; }         // setter for day
+};
+int main()
+{
+    Date d{};
+    d.setYear(2021);
+    std::cout << "The year is: " << d.getYear() << '\n';
+
+    return 0;
+}
+
+
+
+A constructor is a special member function that is automatically called after a non-aggregate class type object is created.
+Constructors must have the same name as the class (with the same capitalization). For template classes, this name excludes the template parameters.
+Constructors have no return type (not even void).
+
+Constructors are designed to initialize an entire object at the point of instantiation. Setters are designed to assign a value to a single member of an existing object.
+
+
+
+
+Member initializer list formatting:
+
+Foo(int x, int y) : m_x { x }, m_y { y }
+{
+}
+Foo(int x, int y) :
+    m_x { x },
+    m_y { y }
+{
+}
+Foo(int x, int y)
+    : m_x { x }
+    , m_y { y }
+{
+}
+Foo(int x, int y)
+{
+    m_x = x; // incorrect: this is an assignment, not an initialization
+    m_y = y; // incorrect: this is an assignment, not an initialization
+}
+Foo() = default;  //zero initialized

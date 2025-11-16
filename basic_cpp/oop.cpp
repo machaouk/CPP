@@ -28,7 +28,7 @@ class   Book{
                 // Constructor Functions also can take args, and doesn't have a return, and it must have the name of class
                 Book(string aname, int aprix)
                 {
-                        name = aname;
+                        name = aname; //incorrect: this is an assignment, not an initialization
                         // prix = aprix;
                         if(aprix > 0 && aprix <= 100)
                                 prix = aprix;

@@ -1,0 +1,193 @@
+//////////////////////////////////////////////////////////////
+
+#include <iostream>
+
+void print() // this print() lives in the global namespace
+{
+	std::cout << " there\n";
+}
+
+namespace Foo
+{
+	void print() // this print() lives in the Foo namespace
+	{
+		std::cout << "Hello";
+	}
+
+	void printHelloThere()
+	{
+		print();   // calls print() in Foo namespace
+		::print(); // calls print() in global namespace
+	}
+}
+
+int main()
+{
+	Foo::printHelloThere();
+
+	return 0;
+}
+
+
+
+////////////////////////////////////////////////
+
+
+// When using an auto return type, all return statements within the function must return values of the same type, otherwise an error will result
+auto someFcn(bool b)
+{
+    if (b)
+        return 5; // return type int
+    else
+        return 6.7; // return type double
+}
+
+
+
+/////////////////////////////////////////////////////
+
+
+
+// Function overloading provides a great way to reduce the complexity of your program by reducing the number of function names you need to remember. 
+
+int add(int x, int y)
+{
+    return x + y;
+}
+
+double add(double x, double y)
+{
+    return x + y;
+}
+
+int main()
+{
+    std::cout << add(1, 2); // calls add(int, int)
+    std::cout << '\n';
+    std::cout << add(1.2, 3.4); // calls add(double, double)
+
+    return 0;
+}
+
+// When the compiler compiles a function, it performs name mangling, which means the compiled name of the function is altered (“mangled”) based on various criteria, such as the number and type of parameters, so that the linker has unique names to work with.
+// For example, a function with prototype int fcn() might compile to mangled name __fcn_v, whereas int fcn(int) might compile to mangled name __fcn_i. So while in the source code, the two overloaded functions share the name fcn(), in compiled code, the mangled names are unique (__fcn_v vs __fcn_i).
+
+
+
+
+
+////////////////////////////////////////////////
+
+
+
+
+void printInt(int x)
+{
+    std::cout << x << '\n';
+}
+
+// = delete means “I forbid this”, not “this doesn’t exist”.
+void printInt(char) = delete; // calls to this function will halt compilation
+void printInt(bool) = delete; // calls to this function will halt compilation
+
+// or
+// This function template will take precedence for arguments of other types
+// Since this function template is deleted, calls to it will halt compilation
+template <typename T>
+void printInt(T x) = delete;
+
+
+int main()
+{
+    printInt(97);   // okay
+
+    printInt('a');  // compile error: function deleted
+    printInt(true); // compile error: function deleted
+
+    printInt(5.0);  // compile error: ambiguous match
+
+    return 0;
+}
+
+
+////////////////////////////////////////////////////////////////////
+
+
+//  a template definition describes what a function or class looks like.
+
+template <typename T> // this is the template parameter declaration defining T as a type template parameter
+T max(T x, T y) // this is the function template definition for max<T>
+{
+    return (x < y) ? y : x;
+}
+
+int main()
+{
+    std::cout << max<int>(1, 2) << '\n'; // instantiates and calls function max<int>(int, int)
+
+    return 0;
+}
+
+
+
+__________________________________________________________________________________________________________
+Data_type	    | Suffix	                                  |   Meaning                                     |
+______________|___________________________________________|_______________________________________________|
+integral      | u or U	                                  |  unsigned int                                 |
+integral      | l or L	                                  |  long                                         |
+integral      | ul, uL, Ul, UL, lu, lU, Lu, LU	          |  unsigned long                                |
+integral      | ll or LL	                                |  long long                                    |
+integral      | ull, uLL, Ull, ULL, llu, llU, LLu, LLU	  |  unsigned long long                           |
+integral      | z or Z	                                  |  The signed version of std::size_t (C++23)    |
+integral      | uz, uZ, Uz, UZ, zu, zU, Zu, ZU	          |  std::size_t (C++23)                          |
+floating      | point	f or F	                            |  float                                        |
+floating      | point	l or L	                            |  long double                                  |
+string	      | s	                                        |    std::string                                |
+string	      | sv	                                      |     std::string_view                          |
+______________|___________________________________________|_______________________________________________|
+
+
+
+
+
+///////////////////////////////////////////////////////////////
+
+
+// A compile-time constant is a constant whose value is known at compile-time. Examples include:
+// Literals.
+// Constant objects whose initializers are compile-time constants.
+// A runtime constant is a constant whose value is determined in a runtime context. Examples include:
+// Constant function parameters.
+// Constant objects whose initializers are non-constants or runtime constants.
+
+int five()
+{
+    return 5;
+}
+
+int pass(const int x) // x is a runtime constant
+{
+    return x;
+}
+
+int main()
+{
+    // The following are non-constants:
+    [[maybe_unused]] int a { 5 };
+
+    // The following are compile-time constants:
+    [[maybe_unused]] const int b { 5 };
+    [[maybe_unused]] const double c { 1.2 };
+    [[maybe_unused]] const int d { b };       // b is a compile-time constant
+
+    // The following are runtime constants:
+    [[maybe_unused]] const int e { a };       // a is non-const
+    [[maybe_unused]] const int f { e };       // e is a runtime constant
+    [[maybe_unused]] const int g { five() };  // return value isn't known until runtime
+    [[maybe_unused]] const int h { pass(5) }; // return value isn't known until runtime
+
+    return 0;
+}
+
+
+

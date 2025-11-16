@@ -1,6 +1,9 @@
 
 #include <iostream>
 
+// Avoid using-directives (such as using namespace std;) at the top of your program or in header files. They violate the reason why namespaces were added in the first place.
+
+
 // Includes the round function to round a double value
 #include <cmath>
 
