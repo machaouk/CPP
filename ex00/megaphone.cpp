@@ -1,8 +1,6 @@
 #include <iostream>
 #include <cctype> 
 
-using namespace std; 
-
 int     main(int argc, char **argv)
 {
         int     i;
@@ -21,15 +19,15 @@ int     main(int argc, char **argv)
                                         c = argv[i][j] - 32;
                                 else
                                         c = argv[i][j];
-                                cout << c;
+                                std::cout << c;
                                 j++;
                         }
-                        cout << " ";
+                        std::cout << " ";
                         i++;
                 }
         }
         else
-                cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
-        cout << endl;
+                std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
+        std::cout << std::endl;
         return (0);
 }

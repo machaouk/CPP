@@ -199,3 +199,10 @@ Foo(int x, int y)
     m_y = y; // incorrect: this is an assignment, not an initialization
 }
 Foo() = default;  //zero initialized
+
+
+
+
+-----	void	displayStatus( void ) const;
+A normal function (no const) is like having Read/Write access to the object's data. It can both look at and change the variables.
+A const function is like having Read-Only access. It can look at the variables, but the compiler will give you an error if you try to change them.
