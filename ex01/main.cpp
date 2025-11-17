@@ -1,104 +1,102 @@
-#include "phonebook.hpp"
+#include "Phonebook.hpp"
 
-
-bool    add_contact(PhoneBook *book, int *cont_num, int *old)
+bool    valid_field(std::string field)
 {
-        Contact new_contact;
-        bool    valid;
+        int     i;
+        int     realchar;
 
-        valid = true;
-        if(!newcontact(&new_contact, &valid))
+        i = 0;
+        realchar = 0;
+        while(i < field.size())
         {
-                if(!valid)
+                if(::isprint(field[i]))
+                {
+                        realchar++;
+                        i++;
+                }
+                else if(::isspace(field[i]))
+                        i++;
+                else
                         return (false);
-                return (true);
         }
-        if(*cont_num >= 8)
+        if(realchar <= 0)
+                return (false);
+        return (true);
+}
+
+std::string    get_field(bool *valid, std::string msg, bool *flag)
+{
+        std::string  str;
+
+        *flag = true;
+        *valid = true;
+        std::cout << msg;
+        if(!std::getline(std::cin, str))
         {
-                if(*old >= 8)
-                        *old = 0;
-                book->m_arr[*old] = new_contact;
-                (*old)++;
+                *flag = false;
+                *valid = false;
+                str = "Empty";
+                return (str);
+        }
+        if(str.empty() || !valid_field(str))
+        {
+                std::cout << "Invalid contact field!\n";
+                *valid = false;
+                str = "Empty";
+                return (str);
+        }
+        return (str);    
+}
+
+void    print_names(std::string name)
+{
+        size_t      size;
+        size_t      name_size;
+
+        size = 0;
+        name_size = 0;
+        name_size = name.size();
+        if(name_size > 9)
+        {
+                std::cout << name.substr(0, 9) << ".|";
         }
         else
         {
-                book->m_arr[*cont_num] = new_contact;
-                (*cont_num)++;
-        }
-        return (true);
-}
-
-bool    search_contact(PhoneBook book, int cont_num)
-{
-        int     i;
-        string  contact;
-        int     index;
-
-        i = 0;
-        while(i < cont_num)
-        {
-                cout << "         "<< i + 1 << '|';
-                print_names(book.m_arr[i].m_firstname);
-                print_names(book.m_arr[i].m_lastname);
-                print_names(book.m_arr[i].m_nickname);
-                cout << endl;
-                i++;
-        }
-        i = 0;
-        cout << "Enter the index of the contact: ";
-        while(i < 3)
-        {
-                i++;
-                if(!getline(cin, contact))
-                        return (false);
-                if(contact.empty() || contact.size() != 1)
+                while((size + name_size) < 10)
                 {
-                        if(i < 3)
-                        {
-                                std::cout << "Please enter exactly one digit [1-8]: ";
-                                continue;
-                        }
-                        else
-                        {
-                                cout << "Invalid index!\n";
-                                return (true);
-                        }
+                        std::cout << " ";
+                        size++;
                 }
-                else
-                        break;
+                std::cout << name << '|';
         }
-        print_informations(book, cont_num, contact); 
-        return (true);
 }
-
 
 int     main()
 {
-        string  action;
-        PhoneBook       book;
-        int             cont_num;
-        int             cont_old;
+        std::string  action;
+        Phonebook       book;
 
-        cont_num = 0;
-        cont_old = 0;
+        book.set_contact();
+        std::cout << "Enter a command (ADD, SEARCH, or EXIT):\n";
         while(1)
         {
-                cout << "PhoneBook> ";
-                if(!getline(cin, action))
+                std::cout << "PhoneBook> ";
+                if(!std::getline(std::cin, action))
                         break;
                 if(action == "ADD")
                 {
-                        if(!add_contact(&book, &cont_num, &cont_old))
+                        
+                        if(!book.add_contact())
                                 break;
                 }
                 else if(action == "SEARCH")
                 {
-                        if(!search_contact(book, cont_num))
+                        if(!book.search_contact())
                                 break;
                 }
                 else if(action == "EXIT")
                 {
-                        cout << "Quit the program and the contacts are lost forever!\n";
+                        std::cout << "Quit the program and the contacts are lost forever!\n";
                         break;
                 }
         }

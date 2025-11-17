@@ -1,35 +1,29 @@
-#ifndef PHONEBOOK_HPP
-#define PHONEBOOK_HPP
+#ifndef HEADER_HPP
+#define HEADER_HPP
 
 #include <iostream>
 #include <cctype>
 #include <string>
+#include "Contact.hpp"
 
-using namespace std;
-
-
-class   Contact
+class   Phonebook
 {
-        public:
-                string  m_firstname ;
-                string  m_lastname;
-                string  m_nickname;
-                string  m_phonenumber;
-                string  m_darkestsecret;
-                Contact () = default;
-};
-
-class   PhoneBook
-{
-        public:
+        private:
                 Contact     m_arr[8];
+                int         m_count;
+                int         m_old;
+        public:
+                void    set_contact();
+                bool    add_contact();
+                bool    new_contact(Contact *contact, bool *flag);
+                bool    search_contact();
+                void    print_contacts();
+                void    print_contact(std::string index);
 };
 
 
-bool    valid_field(string field);
-string    get_field(bool *valid, string msg, bool *flag);
-bool    newcontact(Contact *contact, bool *flag);
-void    print_names(string name);
-void    print_informations(PhoneBook book, int cont_num, string contact);
+bool    valid_field(std::string field);
+std::string    get_field(bool *valid, std::string msg, bool *flag);
+void    print_names(std::string name);
 
 #endif
