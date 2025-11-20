@@ -1,0 +1,341 @@
+
+
+
+An lvalue: is an expression that evaluates to an identifiable object or function (or bit-field).
+int main()
+{
+    int x { 5 };
+    int y { x }; // x is an lvalue expression
+
+    return 0;
+}
+
+
+An rvalue: Rvalues aren’t identifiable (meaning they have to be used immediately), and only exist within the scope of the expression in which they are used.
+
+int x{ 5 }; // 5 is an rvalue expression
+
+
+Now we can answer the question about why x = 5 is valid but 5 = x is not: an assignment operation requires its left operand to be a modifiable lvalue expression. The latter assignment (5 = x) fails because the left operand expression 5 is an rvalue, not a modifiable lvalue.
+
+
+Lvalue (Locator Value): An object with a name and a specific place in memory. 
+It persists.
+        Think: The Box.
+Rvalue (Read Value): A temporary value or result that vanishes immediately after use.    
+        Think: The Contents.
+The Golden RuleTo check which one it is, ask:
+ "Can I take its address using &?"
+        Yes $\rightarrow$ It is an Lvalue.
+        No $\rightarrow$ It is an Rvalue
+
+
+--->> a reference: is an alias for an existing object. Once a reference has been defined, any operation on the reference is applied to the object being referenced. This means we can use a reference to read or modify the object being referenced.
+
+#include <iostream>
+
+int main()
+{
+    int x { 5 };    // x is a normal integer variable
+    int& ref { x }; // ref is an lvalue reference variable that can now be used as an alias for variable x
+
+    std::cout << x << '\n';  // print the value of x (5)
+    std::cout << ref << '\n'; // print the value of x via ref (5)
+
+    return 0;
+}
+
+the ampersand in this context does not mean “address of”, it means “lvalue reference to”
+
+#include <iostream>
+
+int main()
+{
+    int x { 5 }; // normal integer variable
+    int& ref { x }; // ref is now an alias for variable x
+
+    std::cout << x << ref << '\n'; // print 55
+
+    x = 6; // x now has value 6
+
+    std::cout << x << ref << '\n'; // prints 66
+
+    ref = 7; // the object being referenced (x) now has value 7
+
+    std::cout << x << ref << '\n'; // prints 77
+
+    return 0;
+}
+When a reference is initialized with an object (or function), we say it is bound to that object (or function). The process by which such a reference is bound is called reference binding. The object (or function) being referenced is sometimes called the referent.  
+
+int main()
+{
+    int& invalidRef;   // error: references must be initialized
+
+    int x { 5 };
+    int& ref { x }; // okay: reference to int is bound to int variable
+
+    return 0;
+}
+
+int main()
+{
+    int x { 5 };
+    int& ref { x };            // okay: referenced type (int) matches type of initializer
+
+    double d { 6.0 };
+    int& invalidRef { d };     // invalid: conversion of double to int is narrowing conversion, disallowed by list initialization
+    double& invalidRef2 { x }; // invalid: non-const lvalue reference can't bind to rvalue (result of converting x to double)
+
+    return 0;
+}
+
+When an object being referenced is destroyed before a reference to it, the reference is left referencing an object that no longer exists. Such a reference is called a dangling reference. Accessing a dangling reference leads to undefined behavior.
+
+
+#include <iostream>
+
+int main()
+{
+    int x{ 1 };
+    int& ref{ x };
+
+    std::cout << x << ref << '\n';
+
+    int y{ 2 };
+    ref = y;
+    y = 3;
+
+    std::cout << x << ref << '\n';
+
+    x = 4;
+
+    std::cout << x << ref << '\n';
+
+    return 0;
+}
+11
+22
+44
+
+Because ref is bound to x, x and ref are synonymous, so they will always print the same value. The line ref = y assigns the value of y (2) to ref -- it does not change ref to reference y. The subsequent line y = 3 only changes y.
+
+
+
+#include <iostream>
+
+int main()
+{
+    const int x { 5 };    // x is a non-modifiable lvalue
+    const int& ref { x }; // okay: ref is a an lvalue reference to a const value
+
+    std::cout << ref << '\n'; // okay: we can access the const object
+    ref = 6;                  // error: we can not modify an object through a const reference
+
+    return 0;
+}
+
+If you try to bind a const lvalue reference to a value of a different type, the compiler will create a temporary object of the same type as the reference, initialize it using the value, and then bind the reference to the temporary.
+#include <iostream>
+
+int main()
+{
+    // case 1
+    const double& r1 { 5 };  // temporary double initialized with value 5, r1 binds to temporary
+
+    std::cout << r1 << '\n'; // prints 5
+
+    // case 2
+    char c { 'a' };
+    const int& r2 { c };     // temporary int initialized with value 'a', r2 binds to temporary
+
+    std::cout << r2 << '\n'; // prints 97 (since r2 is a reference to int)
+
+    return 0;
+}
+Lvalue references can only bind to modifiable lvalues.
+Lvalue references to const can bind to modifiable lvalues, non-modifiable lvalues, and rvalues. This makes them a much more flexible type of reference.
+
+
+
+When applied to a reference, constexpr allows the reference to be used in a constant expression. Constexpr references have a particular limitation: they can only be bound to objects with static duration (either globals or static locals). This is because the compiler knows where static objects will be instantiated in memory, so it can treat that address as a compile-time constant.
+int g_x { 5 };
+int main()
+{
+    [[maybe_unused]] constexpr int& ref1 { g_x }; // ok, can bind to global
+
+    static int s_x { 6 };
+    [[maybe_unused]] constexpr int& ref2 { s_x }; // ok, can bind to static local
+
+    int x { 6 };
+    [[maybe_unused]] constexpr int& ref3 { x }; // compile error: can't bind to non-static object
+
+    return 0;
+}
+
+
+Pass by reference allows us to pass arguments to a function without making copies of those arguments each time the function is called.
+#include <iostream>
+#include <string>
+
+void printValue(std::string& y) // type changed to std::string&
+{
+    std::cout << y << '\n';
+} // y is destroyed here
+
+int main()
+{
+    std::string x { "Hello, world!" };
+
+    printValue(x); // x is now passed by reference into reference parameter y (inexpensive)
+
+    return 0;
+}
+
+#include <iostream>
+
+void printAddresses(int val, int& ref)
+{
+    std::cout << "The address of the value parameter is: " << &val << '\n';
+    std::cout << "The address of the reference parameter is: " << &ref << '\n';
+}
+
+int main()
+{
+    int x { 5 };
+    std::cout << "The address of x is: " << &x << '\n';
+    printAddresses(x, x);
+
+    return 0;
+}
+
+n not pass const variables or literals. For example:
+
+#include <iostream>
+
+void printValue(int& y) // y only accepts modifiable lvalues
+{
+    std::cout << y << '\n';
+}
+
+int main()
+{
+    int x { 5 };
+    printValue(x); // ok: x is a modifiable lvalue
+
+    const int z { 5 };
+    printValue(z); // error: z is a non-modifiable lvalue
+
+    printValue(5); // error: 5 is an rvalue
+
+    return 0;
+}
+
+
+Unlike a reference to non-const (which can only bind to modifiable lvalues), a reference to const can bind to modifiable lvalues, non-modifiable lvalues, and rvalues.
+#include <iostream>
+void printRef(const int& y) // y is a const reference
+{
+    std::cout << y << '\n';
+}
+int main()
+{
+    int x { 5 };
+    printRef(x);   // ok: x is a modifiable lvalue, y binds to x
+
+    const int z { 5 };
+    printRef(z);   // ok: z is a non-modifiable lvalue, y binds to z
+
+    printRef(5);   // ok: 5 is rvalue literal, y binds to temporary int object
+
+    return 0;
+}
+
+We can now answer these question of why we don’t pass everything by reference:
+Therefore, each use of a value parameter is a single CPU register or RAM access, whereas each use of a reference parameter is a single CPU register or RAM access plus a second RAM access.
+For objects that are cheap to copy, the cost of copying is similar to the cost of binding, but accessing the objects is faster and the compiler is likely to be able to optimize better.
+For objects that are expensive to copy, the cost of the copy dominates other performance considerations.
+
+
+
+
+
+#include <iostream>
+#include <string>
+#include <string_view>
+
+void printSV(std::string_view sv)
+{
+    std::cout << sv << '\n';
+}
+
+void printS(const std::string& s)
+{
+    std::cout << s << '\n';
+}
+
+int main()
+{
+    std::string s{ "Hello, world" };
+    std::string_view sv { s };
+
+    // Pass to `std::string_view` parameter
+    printSV(s);              // ok: inexpensive conversion from std::string to std::string_view
+    printSV(sv);             // ok: inexpensive copy of std::string_view
+    printSV("Hello, world"); // ok: inexpensive conversion of C-style string literal to std::string_view
+
+    // pass to `const std::string&` parameter
+    printS(s);              // ok: inexpensive bind to std::string argument
+    printS(sv);             // compile error: cannot implicit convert std::string_view to std::string
+    printS(static_cast<std::string>(sv)); // bad: expensive creation of std::string temporary
+    printS("Hello, world"); // bad: expensive creation of std::string temporary
+
+    return 0;
+}
+
+Use nullptr when you need a null pointer literal for initialization, assignment, or passing a null pointer to a function.
+
+
+While the compiler can often optimize references away entirely, there are cases where this is not possible and a reference is actually needed. References are normally implemented by the compiler using pointers. This means that behind the scenes, pass by reference is essentially just a pass by address.
+
+And in the previous lesson, we mentioned that pass by address just copies an address from the caller to the called function -- which is just passing an address by value.
+
+Therefore, we can conclude that C++ really passes everything by value! The properties of pass by address (and reference) come solely from the fact that we can dereference the passed address to change the argument, which we can not do with a normal value parameter!
+
+
+The object being returned by reference must exist after the function returns
+
+Using return by reference has one major caveat: the programmer must be sure that the object being referenced outlives the function returning the reference. Otherwise, the reference being returned will be left dangling (referencing an object that has been destroyed), and use of that reference will result in undefined behavior.
+
+******Don’t return non-const static local variables by reference!!
+
+
+
+
+ is a simple example of such a function:
+
+#include <iostream>
+#include <string>
+
+// Takes two std::string objects, returns the one that comes first alphabetically
+const std::string& firstAlphabetical(const std::string& a, const std::string& b)
+{
+	return (a < b) ? a : b; // We can use operator< on std::string to determine which comes first alphabetically
+}
+
+int main()
+{
+	std::string hello { "Hello" };
+	std::string world { "World" };
+
+	std::cout << firstAlphabetical(hello, world) << '\n';
+
+	return 0;
+}
+
+
+A function parameter that is used only for the purpose of returning information back to the caller is called an out parameter.
+funct(int& a);
+
+a function parameter is used only to receive an input from the caller. Parameters that are used only for receiving input from the caller are sometimes called in parameters.
+funct(int a);
