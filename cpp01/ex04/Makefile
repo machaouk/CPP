@@ -1,4 +1,4 @@
-NAME = filestream
+NAME = replace
 
 SRCS = main.cpp\
 
