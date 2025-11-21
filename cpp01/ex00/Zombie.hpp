@@ -2,8 +2,8 @@
 #define ZOMBIE_HPP
 
 #include <iostream>
-#include <cctype>
 #include <string>
+#include <new>  
 
 class   Zombie
 {

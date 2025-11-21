@@ -339,3 +339,28 @@ funct(int& a);
 
 a function parameter is used only to receive an input from the caller. Parameters that are used only for receiving input from the caller are sometimes called in parameters.
 funct(int a);
+
+
+
+
+
+
+
+--------pointer to members
+Imagine a class is like a street (the object instance). A pointer to a member is not a specific house; it is the instruction "the 3rd house on the left." You cannot find the house unless you know which street (which object) you are starting from.
+
+
+
+Stack Objects (Automatic Variables)
+If you create an object without using new, it lives on the Stack. The destructor is called automatically when the code execution leaves the scope (hits the closing brace }).
+
+Heap Objects (Pointer Variables)
+If you create an object with new, it lives on the Heap. The destructor is never called automatically. It is only called when you explicitly command it.
+void myFunction() {
+    Robot* r = new Robot(); // Created on HEAP
+    
+    // If you reach the '}' without delete, the destructor is NEVER called.
+    // The memory leaks.
+    
+    delete r; // <--- THIS triggers the destructor immediately.
+}

@@ -1,6 +1,6 @@
 NAME = Phonebook
 
-SRCS = main.cpp phonebook.cpp contact.cpp\
+SRCS = main.cpp Phonebook.cpp Contact.cpp\
 
 OBJS = $(SRCS:.cpp=.o)
 

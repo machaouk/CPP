@@ -59,6 +59,7 @@ void	Account::_displayTimestamp( void )
 
         std::strftime(buffer, sizeof(buffer), "[%Y%m%d_%H%M%S] ", &tm);
         std::cout << buffer;
+        return ;
 }
 
 
@@ -66,12 +67,14 @@ void    Account::displayAccountsInfos(void)
 {
         _displayTimestamp();
         std::cout << " accounts:" << _nbAccounts << ";total:" << _totalAmount << ";deposits:" << _totalNbDeposits << ";withdrawals:" << _totalNbWithdrawals <<  std::endl;
+        return ;
 }
 
 void	Account::displayStatus(void) const
 {
         _displayTimestamp();
         std::cout << " index:" << _accountIndex << ";amount:" << _amount << ";deposits:" << _nbDeposits << ";withdrawals:" << _nbWithdrawals <<  std::endl;     
+        return ;
 }
 
 void	Account::makeDeposit(int deposit)
@@ -84,6 +87,7 @@ void	Account::makeDeposit(int deposit)
         _totalAmount += deposit;
         _totalNbDeposits++;
         std::cout << ";amount:" << _amount << ";nb_deposits:" << _nbDeposits << std::endl;
+        return ;
 }
 
 bool	Account::makeWithdrawal( int withdrawal )

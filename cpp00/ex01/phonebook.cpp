@@ -4,6 +4,7 @@ void    Phonebook::set_contact(void)
 {
         m_count = 0;
         m_old = 0;
+        return ;
 }
 
 bool    Phonebook::new_contact(Contact *contact, bool *flag)
@@ -60,6 +61,7 @@ void    Phonebook::print_contact(std::string contact)
                 }
         }
         std::cout << "Invalid Contact!\n";
+        return ;
 }
 
 bool    Phonebook::add_contact(void)
@@ -102,6 +104,7 @@ void    Phonebook::print_contacts(void)
                 std::cout << std::endl;
                 i++;
         }
+        return ;
 }
 
 bool    Phonebook::search_contact(void)
