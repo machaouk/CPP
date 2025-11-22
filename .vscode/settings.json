@@ -103,6 +103,7 @@
     "cinttypes": "cpp",
     "typeinfo": "cpp",
     "ctime": "cpp",
-    "fstream": "cpp"
+    "fstream": "cpp",
+    "map": "cpp"
   }
 }
