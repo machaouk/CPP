@@ -236,3 +236,99 @@ If you’re overloading a unary operator, do so as a member function.
 If you’re overloading a binary operator that does not modify its left operand (e.g. operator+), do so as a normal function (preferred) or friend function.
 If you’re overloading a binary operator that modifies its left operand, but you can’t add members to the class definition of the left operand (e.g. operator<<, which has a left operand of type ostream), do so as a normal function (preferred) or friend function.
 If you’re overloading a binary operator that modifies its left operand (e.g. operator+=), and you can modify the definition of the left operand, do so as a member function.
+
+
+member operator functions:  return_type operator_symbol (parameters)
+    // Overloading the '+' operator as a member function
+    MyNumber operator+(const MyNumber& other) const {
+        return MyNumber(this->value + other.value);
+    }
+
+    // Overloading the '++' (prefix increment) operator as a member function
+    MyNumber& operator++() {
+        ++this->value;
+        return *this;
+    }
+
+
+
+
+
+
+
+
+
+
+
+#include <iostream>
+
+class Cents
+{
+private:
+    int m_cents;
+
+public:
+    Cents(int cents)
+	: m_cents{ cents }
+	{}
+
+    friend bool operator== (const Cents& c1, const Cents& c2);
+    friend bool operator!= (const Cents& c1, const Cents& c2);
+
+    friend bool operator< (const Cents& c1, const Cents& c2);
+    friend bool operator> (const Cents& c1, const Cents& c2);
+
+    friend bool operator<= (const Cents& c1, const Cents& c2);
+    friend bool operator>= (const Cents& c1, const Cents& c2);
+};
+
+bool operator== (const Cents& c1, const Cents& c2)
+{
+    return c1.m_cents == c2.m_cents;
+}
+
+bool operator!= (const Cents& c1, const Cents& c2)
+{
+    return c1.m_cents != c2.m_cents;
+}
+
+bool operator> (const Cents& c1, const Cents& c2)
+{
+    return c1.m_cents > c2.m_cents;
+}
+
+bool operator< (const Cents& c1, const Cents& c2)
+{
+    return c1.m_cents < c2.m_cents;
+}
+
+bool operator<= (const Cents& c1, const Cents& c2)
+{
+    return c1.m_cents <= c2.m_cents;
+}
+
+bool operator>= (const Cents& c1, const Cents& c2)
+{
+    return c1.m_cents >= c2.m_cents;
+}
+
+int main()
+{
+    Cents dime{ 10 };
+    Cents nickel{ 5 };
+
+    if (nickel > dime)
+        std::cout << "a nickel is greater than a dime.\n";
+    if (nickel >= dime)
+        std::cout << "a nickel is greater than or equal to a dime.\n";
+    if (nickel < dime)
+        std::cout << "a dime is greater than a nickel.\n";
+    if (nickel <= dime)
+        std::cout << "a dime is greater than or equal to a nickel.\n";
+    if (nickel == dime)
+        std::cout << "a dime is equal to a nickel.\n";
+    if (nickel != dime)
+        std::cout << "a dime is not equal to a nickel.\n";
+
+    return 0;
+}

@@ -66,11 +66,6 @@ float Fixed::toFloat( void ) const
         return (nbr);
 }
 
-// inserts a floating-point representation
-// of the fixed-point number into the output stream object passed as a parameter.
-// std::cout << "a is " << a << std::endl;
-// a is 1234.43
-
 std::ostream& operator<< (std::ostream& out, const Fixed& point)
 {
         out << point.toFloat();
