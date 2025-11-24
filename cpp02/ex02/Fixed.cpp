@@ -73,28 +73,30 @@ std::ostream& operator<< (std::ostream& out, const Fixed& point)
 }
 
 
-Fixed     Fixed::operator+(Fixed& other) const
+
+Fixed     Fixed::operator+(const Fixed& other) const
 {
         Fixed result;
         result.setRawBits(this->number + other.number);
         return (result);
 }
 
-Fixed     Fixed::operator-(Fixed& other) const
+Fixed     Fixed::operator-(const Fixed& other) const
 {
         Fixed result;
         result.setRawBits(this->number - other.number);
         return (result);
 }
 
-Fixed     Fixed::operator*(Fixed& other) const
+// this can overflow!!
+Fixed     Fixed::operator*(const Fixed& other) const
 {
         Fixed result;
         result.setRawBits((this->number * other.number) / (1 << fractional));
         return (result);
 }
 
-Fixed     Fixed::operator/(Fixed& other) const
+Fixed     Fixed::operator/(const Fixed& other) const
 {
         Fixed result;
         result.setRawBits((this->number << fractional) / other.number);
@@ -102,32 +104,98 @@ Fixed     Fixed::operator/(Fixed& other) const
 }
 
 
-bool    Fixed::operator>(Fixed& other) const
+
+bool    Fixed::operator>(const Fixed& other) const
 {
         return (this->number > other.number);
 }
 
-bool    Fixed::operator>=(Fixed& other) const
+bool    Fixed::operator>=(const Fixed& other) const
 {
         return (this->number >= other.number);
 }
 
-bool    Fixed::operator<(Fixed& other) const
+bool    Fixed::operator<(const Fixed& other) const
 {
         return (this->number < other.number);
 }
 
-bool    Fixed::operator<=(Fixed& other) const
+bool    Fixed::operator<=(const Fixed& other) const
 {
         return (this->number <= other.number);
 }
 
-bool    Fixed::operator==(Fixed& other) const
+bool    Fixed::operator==(const Fixed& other) const
 {
         return (this->number == other.number);
 }
 
-bool    Fixed::operator!=(Fixed& other) const
+bool    Fixed::operator!=(const Fixed& other) const
 {
         return (this->number != other.number);
+}
+
+
+
+
+Fixed&   Fixed::operator++(void)
+{
+        ++number;
+        return (*this);
+}
+
+Fixed&   Fixed::operator--(void)
+{
+        --number;
+        return (*this);
+}
+
+Fixed   Fixed::operator++(int)
+{
+        Fixed   tmp = (*this);
+        number++;
+        return (tmp);
+}
+
+Fixed   Fixed::operator--(int)
+{
+        Fixed   tmp = (*this);
+        number--;
+        return (tmp);
+}
+
+
+
+
+
+Fixed&  Fixed::min(Fixed& a, Fixed& b)
+{
+        if(a < b)
+                return (a);
+        else
+                return (b);
+}
+
+Fixed&  Fixed::max(Fixed& a, Fixed& b)
+{
+        if(a > b)
+                return (a);
+        else
+                return (b);
+}
+
+const Fixed&  Fixed::min(const Fixed& a, const Fixed& b)
+{
+        if(a < b)
+                return a;
+        else
+                return b;
+}
+
+const Fixed&   Fixed::max(const Fixed& a, const Fixed& b)
+{
+        if(a > b)
+                return a;
+        else
+                return b;
 }

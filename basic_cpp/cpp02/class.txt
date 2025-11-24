@@ -332,3 +332,104 @@ int main()
 
     return 0;
 }
+
+
+
+
+
+
+
+Normally, functions can be overloaded when they have the same name but a different number and/or different type of parameters. However, consider the case of the prefix and postfix increment and decrement operators. Both have the same name (eg. operator++), are unary, and take one parameter of the same type. So how it is possible to differentiate the two when overloading?
+
+The C++ language specification has a special case that provides the answer: the compiler looks to see if the overloaded operator has an int parameter. If the overloaded operator has an int parameter, the operator is a postfix overload. If the overloaded operator has no parameter, the operator is a prefix overload.
+class Digit
+{
+private:
+    int m_digit{};
+public:
+    Digit(int digit=0)
+        : m_digit{digit}
+    {
+    }
+
+    Digit& operator++(); // prefix has no parameter
+    Digit& operator--(); // prefix has no parameter
+
+    Digit operator++(int); // postfix has an int parameter
+    Digit operator--(int); // postfix has an int parameter
+
+    friend std::ostream& operator<< (std::ostream& out, const Digit& d);
+};
+
+// No parameter means this is prefix operator++
+Digit& Digit::operator++()
+{
+    // If our number is already at 9, wrap around to 0
+    if (m_digit == 9)
+        m_digit = 0;
+    // otherwise just increment to next number
+    else
+        ++m_digit;
+
+    return *this;
+}
+
+// No parameter means this is prefix operator--
+Digit& Digit::operator--()
+{
+    // If our number is already at 0, wrap around to 9
+    if (m_digit == 0)
+        m_digit = 9;
+    // otherwise just decrement to next number
+    else
+        --m_digit;
+
+    return *this;
+}
+
+// int parameter means this is postfix operator++
+Digit Digit::operator++(int)
+{
+    // Create a temporary variable with our current digit
+    Digit temp{*this};
+
+    // Use prefix operator to increment this digit
+    ++(*this); // apply operator
+
+    // return temporary result
+    return temp; // return saved state
+}
+
+// int parameter means this is postfix operator--
+Digit Digit::operator--(int)
+{
+    // Create a temporary variable with our current digit
+    Digit temp{*this};
+
+    // Use prefix operator to decrement this digit
+    --(*this); // apply operator
+
+    // return temporary result
+    return temp; // return saved state
+}
+
+std::ostream& operator<< (std::ostream& out, const Digit& d)
+{
+	out << d.m_digit;
+	return out;
+}
+
+int main()
+{
+    Digit digit { 5 };
+
+    std::cout << digit;
+    std::cout << ++digit; // calls Digit::operator++();
+    std::cout << digit++; // calls Digit::operator++(int);
+    std::cout << digit;
+    std::cout << --digit; // calls Digit::operator--();
+    std::cout << digit--; // calls Digit::operator--(int);
+    std::cout << digit;
+
+    return 0;
+}
