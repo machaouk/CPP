@@ -5,11 +5,6 @@
 #include <string.h>
 
 
-// • Name, which is passed as a parameter to the constructor
-// • Hit points (10), representing the health of the ClapTrap
-// • Energy points (10)
-// • Attack damage (0)
-
 
 class   ClapTrap
 {
@@ -20,12 +15,15 @@ class   ClapTrap
             unsigned int         Attackdamage;
 
     public:
-            ClapTrap(std::string m_name);
+            ClapTrap(const std::string& m_name);
             ClapTrap(void);
+            ClapTrap& operator=(const ClapTrap& other);
+            ClapTrap(const ClapTrap& other);
+            ~ClapTrap(void);
             void attack(const std::string& target);
             void takeDamage(unsigned int amount);
             void beRepaired(unsigned int amount);
-}
+};
 
 
 #endif

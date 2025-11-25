@@ -1,27 +1,52 @@
-#include "Claptrap.hpp"
+#include "ClapTrap.hpp"
 
 
-ClapTrap::ClapTrap(std::string m_name) : name(m_name)
+ClapTrap::ClapTrap(const std::string& m_name)
+: name(m_name), Hitpoints (10), Energypoints(10), Attackdamage(0)
 {
-    std::cout "Constructors called." << std::endl;
+    std::cout << "Constructor called." << std::endl;
 }
 
 ClapTrap::ClapTrap(void)
-: Hitpoints (10), Energypoints(10), Attackdamage(0)
+: name("default"), Hitpoints (10), Energypoints(10), Attackdamage(0)
 {
-    std::cout "Default constructors called." << std::endl;
+    std::cout << "Default constructor called." << std::endl;
 }
 
-// When ClapTrap attacks, it causes its target to lose <attack damage> hit points.
-// When ClapTrap repairs itself, it regains <amount> hit points. Attacking and repairing
-// each cost 1 energy point. Of course, ClapTrap can’t do anything if it has no hit points or
-// energy points left.
+ClapTrap::ClapTrap(const ClapTrap& other)
+    :name(other.name), Hitpoints(other.Hitpoints), Energypoints(other.Energypoints), Attackdamage(other.Attackdamage)
+{
+    std::cout << "Copy constructor called." << std::endl;
+}
+
+ClapTrap::~ClapTrap(void)
+{
+    std::cout << "Destructor called." << std::endl;
+}
+
+
+ClapTrap&    ClapTrap::operator=(const ClapTrap& other)
+{
+            if(this != &other)
+            {
+                name = other.name;
+                Hitpoints = other.Hitpoints;
+                Energypoints = other.Energypoints;
+                Attackdamage = other.Attackdamage;
+                std::cout << "Copy assignment operator called" << std::endl;
+            }
+            return (*this);
+}
+
 
 void    ClapTrap::attack(const std::string& target)
 {
-        if(Energypoints != 0)
+        if(Hitpoints == 0)
+            std::cout << name << " is already dead and cannot attack!" << std::endl;
+        else if(Energypoints == 0)
+            std::cout << name << " cannot attack. No energypoints left!" << std::endl; 
+        else
         {
-            Attackdamage++;
             Energypoints--;
             std::cout << "ClapTrap " <<  name << " attacks " << target << ", causing " << Attackdamage << " points of damage!" << std::endl;
         }
@@ -29,15 +54,28 @@ void    ClapTrap::attack(const std::string& target)
 
 void    ClapTrap::takeDamage(unsigned int amount)
 {
-    
+        if(Hitpoints > 0)
+        {
+            if(Hitpoints < amount)
+                Hitpoints = 0;
+            else
+                Hitpoints -= amount;
+            std::cout << "ClapTrap " <<  name << " Takes " << amount << " points of damage!" << std::endl;
+        }
+        else
+            std::cout << name << " is already dead and cannot take more damage!" << std::endl;        
 }
 
 void    ClapTrap::beRepaired(unsigned int amount)
 {
-        if(Energypoints != 0)
+        if(Hitpoints == 0)
+            std::cout << name << " is already dead and cannot be repaired!" << std::endl;
+        else if(Energypoints == 0)
+            std::cout << name << " cannot be repaired. No energypoints left!" << std::endl; 
+        else
         {
             Hitpoints += amount;
             Energypoints--;
-            std::cout << "ClapTrap " <<  name << " Repaired itself regains" << amount << " hit points!" << std::endl;
+            std::cout << "ClapTrap " <<  name << " Repaired itself regains " << amount << " hit points!" << std::endl;
         }
 }

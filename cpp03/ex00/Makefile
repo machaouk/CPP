@@ -1,16 +1,16 @@
 NAME = a.out
 
-SRCS = main.cpp Fixed.cpp\
+SRCS = main.cpp ClapTrap.cpp\
 
 OBJS = $(SRCS:.cpp=.o)
 
-CC = c++
-CFLAGS = -Wall -Wextra -Werror
+CXX = c++
+CXX_FLAGS = -Wall -Wextra -Werror
 
 all:$(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+	$(CXX) $(CXX_FLAGS) $(OBJS) -o $(NAME)
 
 clean:
 	rm -f $(OBJS)
