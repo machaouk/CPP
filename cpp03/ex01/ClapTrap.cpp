@@ -4,24 +4,24 @@
 ClapTrap::ClapTrap(const std::string& m_name)
 : name(m_name), Hitpoints (10), Energypoints(10), Attackdamage(0)
 {
-    std::cout << "Constructor called." << std::endl;
+    std::cout << "ClapTrap Constructor called." << std::endl;
 }
 
 ClapTrap::ClapTrap(void)
-: name("default"), Hitpoints (10), Energypoints(10), Attackdamage(0)
+: name("unnamed"), Hitpoints (100), Energypoints(50), Attackdamage(20)
 {
-    std::cout << "Default constructor called." << std::endl;
+    std::cout << "ClapTrap Default constructor called." << std::endl;
 }
 
 ClapTrap::ClapTrap(const ClapTrap& other)
     :name(other.name), Hitpoints(other.Hitpoints), Energypoints(other.Energypoints), Attackdamage(other.Attackdamage)
 {
-    std::cout << "Copy constructor called." << std::endl;
+    std::cout << "ClapTrap Copy constructor called." << std::endl;
 }
 
 ClapTrap::~ClapTrap(void)
 {
-    std::cout << "Destructor called." << std::endl;
+    std::cout << "ClapTrap Destructor called." << std::endl;
 }
 
 
@@ -33,7 +33,7 @@ ClapTrap&    ClapTrap::operator=(const ClapTrap& other)
                 Hitpoints = other.Hitpoints;
                 Energypoints = other.Energypoints;
                 Attackdamage = other.Attackdamage;
-                std::cout << "Copy assignment operator called" << std::endl;
+                std::cout << "ClapTrap Copy assignment operator called" << std::endl;
             }
             return (*this);
 }
