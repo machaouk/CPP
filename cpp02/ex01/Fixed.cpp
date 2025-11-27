@@ -20,13 +20,13 @@ Fixed::Fixed(const Fixed& ex)
 
 Fixed::Fixed(const int n)
 {
-        number = n * (1 << fractional);
+        number = (n * (1 << fractional)) * fractional;;
         std::cout << "A int constructor called" << std::endl;
 }
 
 Fixed::Fixed(const float n)
 {
-        number = n * (1 << fractional);
+        number = (n * (1 << fractional)) * fractional;
         std::cout << "A float constructor called" << std::endl;
 }
 

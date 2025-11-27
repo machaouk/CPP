@@ -19,9 +19,23 @@ Animal&   Animal::operator=(const Animal& other)
                 type = other.type;
                 std::cout << "Animal copy assignment operator called" << std::endl;
         }
+        return (*this);
 }
 
 Animal::~Animal(void)
 {
         std::cout << "Animal destructor called" << std::endl;
 }
+
+
+
+void    Animal::makeSound(void) const
+{
+        std::cout << "Animal sound.." << std::endl;
+}
+
+const std::string  Animal::getType(void) const
+{
+        return (type);
+}
+

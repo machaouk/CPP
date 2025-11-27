@@ -22,8 +22,8 @@ class   Phonebook
 };
 
 
-bool    valid_field(std::string field);
 std::string    get_field(bool *valid, std::string msg, bool *flag);
-void    print_names(std::string name);
+bool            valid_field(std::string field);
+void            print_names(std::string name);
 
 #endif

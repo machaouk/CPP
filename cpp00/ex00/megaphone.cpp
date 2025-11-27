@@ -15,11 +15,7 @@ int     main(int argc, char **argv)
                         j = 0;
                         while (argv[i][j] != '\0')
                         {
-                                if(islower(argv[i][j]))
-                                        c = argv[i][j] - 32;
-                                else
-                                        c = argv[i][j];
-                                std::cout << c;
+                                std::cout << (char)toupper(argv[i][j]);
                                 j++;
                         }
                         std::cout << " ";

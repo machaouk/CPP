@@ -12,7 +12,11 @@ class   Animal
                 Animal(void);
                 Animal(const Animal& other);
                 Animal&   operator=(const Animal& other);
-                ~Animal(void);
+                virtual ~Animal(void);
+                virtual void makeSound() const;
+                virtual const std::string  getType() const;
 };
+
+
 
 #endif

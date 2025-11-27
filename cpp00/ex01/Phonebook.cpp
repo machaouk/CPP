@@ -7,6 +7,68 @@ void    Phonebook::set_contact(void)
         return ;
 }
 
+bool    valid_field(std::string field)
+{
+        int     i;
+
+        i = 0;
+        while(i < field.size())
+        {
+                if(::isprint(field[i]))
+                        i++;
+                else
+                        return (false);
+        }
+        return (true);
+}
+
+std::string    get_field(bool *valid, std::string msg, bool *flag)
+{
+        std::string  str;
+
+        *flag = true;
+        *valid = true;
+        std::cout << msg;
+        if(!std::getline(std::cin, str))
+        {
+                *flag = false;
+                *valid = false;
+                str = "Empty";
+                return (str);
+        }
+        if(str.empty() || !valid_field(str))
+        {
+                std::cout << "Invalid contact field!\n";
+                *valid = false;
+                str = "Empty";
+                return (str);
+        }
+        return (str);    
+}
+
+void    print_names(std::string name)
+{
+        size_t      size;
+        size_t      name_size;
+
+        size = 0;
+        name_size = 0;
+        name_size = name.size();
+        if(name_size > 9)
+        {
+                std::cout << name.substr(0, 9) << ".|";
+        }
+        else
+        {
+                while((size + name_size) < 10)
+                {
+                        std::cout << " ";
+                        size++;
+                }
+                std::cout << name << '|';
+        }
+}
+
 bool    Phonebook::new_contact(Contact *contact, bool *flag)
 {
         Contact new_contact;
@@ -95,6 +157,8 @@ void    Phonebook::print_contacts(void)
 {
         int     i;
         i = 0;
+        std::cout << "     Index|First Name| Last Name|  Nickname|" << std::endl;
+        std::cout << "--------------------------------------------" << std::endl;
         while(i < m_count)
         {
                 std::cout << "         "<< i + 1 << '|';

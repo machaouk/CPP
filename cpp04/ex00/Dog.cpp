@@ -20,9 +20,20 @@ Dog&   Dog::operator=(const Dog& other)
                 type = other.type;
                 std::cout << "Dog copy assignment operator called" << std::endl;
         }
+        return (*this);
 }
 
 Dog::~Dog(void)
 {
         std::cout << "Dog destructor called" << std::endl;
+}
+
+void    Dog::makeSound(void) const
+{
+        std::cout << "woof.." << std::endl;
+}
+
+const std::string  Dog::getType(void) const
+{
+        return (type);
 }

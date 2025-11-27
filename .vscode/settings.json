@@ -104,6 +104,18 @@
     "typeinfo": "cpp",
     "ctime": "cpp",
     "fstream": "cpp",
-    "map": "cpp"
+    "map": "cpp",
+    "charconv": "cpp",
+    "chrono": "cpp",
+    "cstring": "cpp",
+    "ratio": "cpp",
+    "format": "cpp",
+    "iomanip": "cpp",
+    "queue": "cpp",
+    "ranges": "cpp",
+    "span": "cpp",
+    "sstream": "cpp",
+    "text_encoding": "cpp",
+    "variant": "cpp"
   }
 }

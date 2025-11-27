@@ -19,9 +19,22 @@ Cat&   Cat::operator=(const Cat& other)
                 type = other.type;
                 std::cout << "Cat copy assignment operator called" << std::endl;
         }
+        return (*this);
 }
 
 Cat::~Cat(void)
 {
         std::cout << "Cat destructor called" << std::endl;
 }
+
+void    Cat::makeSound(void) const
+{
+        std::cout << "meow.." << std::endl;
+}
+
+const std::string  Cat::getType(void) const
+{
+        return (type);
+}
+
+
