@@ -1,14 +1,28 @@
-#ifndef ANIMAL_CPP
-#define ANIMAL_CPP
+#include "Animal.hpp"
 
-#include <iostream>
-#include <string.h>
-
-class   Animal
+Animal::Animal(void)
+ : type("Animal")
 {
-        protected:
-                std::string type;
+        std::cout << "Animal default constructor called" << std::endl;
+}
 
-};
+Animal::Animal(const Animal& other)
+ : type(other.type)
+{
+        std::cout << "Animal copy constructor called" << std::endl;
+}
 
-#endif
+Animal&   Animal::operator=(const Animal& other)
+{
+        if(this != &other)
+        {
+                type = other.type;
+                std::cout << "Animal copy assignment operator called" << std::endl;
+        }
+}
+
+Animal::~Animal(void)
+{
+        std::cout << "Animal destructor called" << std::endl;
+}
+

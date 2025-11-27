@@ -5,8 +5,13 @@
 
 class   Cat : public Animal
 {
-        protected:
+        private:
                 std::string type;
+        public:
+                Cat(void);
+                Cat(const Cat& other);
+                Cat&   operator=(const Cat& other);
+                ~Cat(void);
 
 };
 
