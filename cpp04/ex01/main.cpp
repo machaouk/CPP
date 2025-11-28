@@ -7,41 +7,31 @@ int main()
 {
         Cat *fred = new Cat();
         Cat *misty = new Cat();
-        Cat *zeke = new Cat();
 
-        std::cout << "\n\n";
+        std::cout << std::endl << std::endl;
         Dog *garbo = new Dog();
         Dog *pooky = new Dog();
-        Dog *truffle = new Dog();
 
-        std::cout << "\n\n";
-        Animal* arr[6] = {fred, misty, zeke, garbo, pooky, truffle};
+        std::cout << std::endl << std::endl;
+        Animal* arr[4] = {fred, misty, garbo, pooky};
 
-        std::cout << "\n\n";
+        std::cout << std::endl << std::endl;
         int i = 0;
-        while(i < 6)
+        while(i < 4)
         {
                 std::cout << arr[i]->getType()  << " makes sound ";
                 arr[i]->makeSound();
                 i++;
         }
 
-        std::cout << "\n\n";
+        std::cout << std::endl << std::endl;
         i = 0;
-        while(i < 6)
+        while(i < 4)
         {
                 delete arr[i];
                 i++;
         }
 
-
-
-        // std::cout << "\n\n";
-        // const Animal* j = new Dog();
-        // const Animal* n = new Cat();
-
-        // delete j;
-        // delete n;
         
         return 0;
 }

@@ -1,16 +1,15 @@
 #include "ClapTrap.hpp"
 
+ClapTrap::ClapTrap(void)
+: name("unnamed"), Hitpoints (10), Energypoints(10), Attackdamage(0)
+{
+    std::cout << "ClapTrap Default constructor called." << std::endl;
+}
 
 ClapTrap::ClapTrap(const std::string& m_name)
 : name(m_name), Hitpoints (10), Energypoints(10), Attackdamage(0)
 {
     std::cout << "ClapTrap Constructor called." << std::endl;
-}
-
-ClapTrap::ClapTrap(void)
-: name("unnamed"), Hitpoints (100), Energypoints(50), Attackdamage(20)
-{
-    std::cout << "ClapTrap Default constructor called." << std::endl;
 }
 
 ClapTrap::ClapTrap(const ClapTrap& other)
@@ -60,7 +59,7 @@ void    ClapTrap::takeDamage(unsigned int amount)
                 Hitpoints = 0;
             else
                 Hitpoints -= amount;
-            std::cout << "ClapTrap " <<  name << " Takes " << amount << " points of damage!" << std::endl;
+            std::cout << "ClapTrap " <<  name << " takes " << amount << " points of damage!" << std::endl;
         }
         else
             std::cout << name << " is already dead and cannot take more damage!" << std::endl;        
@@ -76,6 +75,6 @@ void    ClapTrap::beRepaired(unsigned int amount)
         {
             Hitpoints += amount;
             Energypoints--;
-            std::cout << "ClapTrap " <<  name << " Repaired itself regains " << amount << " hit points!" << std::endl;
+            std::cout << "ClapTrap " <<  name << " repaired itself, regaining " << amount << " hit points!" << std::endl;
         }
 }

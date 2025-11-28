@@ -1,13 +1,12 @@
 #include "FragTrap.hpp"
 
 
-
-FragTrap::FragTrap(void)
+FragTrap::FragTrap(void) :ClapTrap()
 {
         Hitpoints = 100;
         Energypoints = 100;
         Attackdamage = 30;
-        std::cout << "FragTrap default costructor called." << std::endl;
+        std::cout << "FragTrap default constructor called." << std::endl;
 }
 
 FragTrap::FragTrap(const std::string& m_name) :ClapTrap(m_name)
@@ -15,7 +14,7 @@ FragTrap::FragTrap(const std::string& m_name) :ClapTrap(m_name)
         Hitpoints = 100;
         Energypoints = 100;
         Attackdamage = 30;
-        std::cout << "FragTrap costructor called." << std::endl;
+        std::cout << "FragTrap constructor called." << std::endl;
 }
 
 FragTrap& FragTrap::operator=(const FragTrap& other)
@@ -30,7 +29,7 @@ FragTrap& FragTrap::operator=(const FragTrap& other)
 
 FragTrap::FragTrap(const FragTrap& other) :ClapTrap(other)
 {
-        std::cout << "FragTrap copy costructor called." << std::endl;
+        std::cout << "FragTrap copy constructor called." << std::endl;
 }
 
 FragTrap::~FragTrap(void)
@@ -40,8 +39,5 @@ FragTrap::~FragTrap(void)
 
 void    FragTrap::highFivesGuys(void)
 {
-        if(Hitpoints <= 0)
-                std::cout << "FragTrap " << name << " is dead cannot high-fives!" << std::endl;
-        else
-                std::cout << "FragTrap " << name << " Positive high-fives request." << std::endl;
+        std::cout << "FragTrap " << name << " Positive high-fives request." << std::endl;
 }

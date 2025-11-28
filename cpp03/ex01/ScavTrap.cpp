@@ -1,13 +1,11 @@
 #include "ScavTrap.hpp"
 
-
-
-ScavTrap::ScavTrap(void)
+ScavTrap::ScavTrap(void) :ClapTrap()
 {
         Hitpoints = 100;
         Energypoints = 50;
         Attackdamage = 20;
-        std::cout << "ScavTrap default costructor called." << std::endl;
+        std::cout << "ScavTrap default constructor called." << std::endl;
 }
 
 ScavTrap::ScavTrap(const std::string& m_name) :ClapTrap(m_name)
@@ -15,22 +13,22 @@ ScavTrap::ScavTrap(const std::string& m_name) :ClapTrap(m_name)
         Hitpoints = 100;
         Energypoints = 50;
         Attackdamage = 20;
-        std::cout << "ScavTrap costructor called." << std::endl;
+        std::cout << "ScavTrap constructor called." << std::endl;
+}
+
+ScavTrap::ScavTrap(const ScavTrap& other) :ClapTrap(other)
+{
+        std::cout << "ScavTrap copy constructor called." << std::endl;
 }
 
 ScavTrap& ScavTrap::operator=(const ScavTrap& other)
 {
         if(this != &other)
         {
-                std::cout << "ScavTrap Copy assignment operator called." << std::endl;
                 ClapTrap::operator=(other);
+                std::cout << "ScavTrap Copy assignment operator called." << std::endl;
         }
         return (*this);
-}
-
-ScavTrap::ScavTrap(const ScavTrap& other) :ClapTrap(other)
-{
-        std::cout << "ScavTrap copy costructor called." << std::endl;
 }
 
 ScavTrap::~ScavTrap(void)
@@ -40,7 +38,7 @@ ScavTrap::~ScavTrap(void)
 
 void    ScavTrap::guardGate()
 {
-       std::cout << " ScavTrap is now in Gate keeper mode." << std::endl;  
+       std::cout << "ScavTrap is now in Gate keeper mode." << std::endl;  
 }
 
 

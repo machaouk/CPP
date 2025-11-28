@@ -8,7 +8,7 @@ ClapTrap::ClapTrap(const std::string& m_name)
 }
 
 ClapTrap::ClapTrap(void)
-: name("unnamed"), Hitpoints (100), Energypoints(50), Attackdamage(20)
+: name("unnamed"), Hitpoints (10), Energypoints(10), Attackdamage(0)
 {
     std::cout << "ClapTrap Default constructor called." << std::endl;
 }

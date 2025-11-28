@@ -1,12 +1,14 @@
 #include "Cat.hpp"
 
-Cat::Cat(void) :Animal(), type("Cat")
+Cat::Cat(void) :Animal()
 {
+        type = "Cat";
         std::cout << "Cat default constructor called" << std::endl;
 }
 
-Cat::Cat(const Cat& other) :Animal(other), type(other.type)
+Cat::Cat(const Cat& other) :Animal(other)
 {
+        type = other.type;
         std::cout << "Cat copy constructor called" << std::endl;
 }
 
@@ -30,10 +32,4 @@ void    Cat::makeSound(void) const
 {
         std::cout << "meow.." << std::endl;
 }
-
-const std::string  Cat::getType(void) const
-{
-        return (type);
-}
-
 

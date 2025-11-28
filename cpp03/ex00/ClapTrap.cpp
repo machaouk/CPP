@@ -8,7 +8,7 @@ ClapTrap::ClapTrap(const std::string& m_name)
 }
 
 ClapTrap::ClapTrap(void)
-: name("unnamed"), Hitpoints (10), Energypoints(10), Attackdamage(0)
+: name("unnamed"), Hitpoints(10), Energypoints(10), Attackdamage(0)
 {
     std::cout << "Default constructor called." << std::endl;
 }
@@ -23,7 +23,6 @@ ClapTrap::~ClapTrap(void)
 {
     std::cout << "Destructor called." << std::endl;
 }
-
 
 ClapTrap&    ClapTrap::operator=(const ClapTrap& other)
 {
@@ -60,7 +59,7 @@ void    ClapTrap::takeDamage(unsigned int amount)
                 Hitpoints = 0;
             else
                 Hitpoints -= amount;
-            std::cout << "ClapTrap " <<  name << " Takes " << amount << " points of damage!" << std::endl;
+            std::cout << "ClapTrap " <<  name << " takes " << amount << " points of damage!" << std::endl;
         }
         else
             std::cout << name << " is already dead and cannot take more damage!" << std::endl;        
@@ -76,6 +75,6 @@ void    ClapTrap::beRepaired(unsigned int amount)
         {
             Hitpoints += amount;
             Energypoints--;
-            std::cout << "ClapTrap " <<  name << " Repaired itself regains " << amount << " hit points!" << std::endl;
+            std::cout << "ClapTrap " <<  name << " repaired itself, regaining " << amount << " hitpoints!" << std::endl;
         }
 }

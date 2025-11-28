@@ -1,13 +1,15 @@
 #include "WrongCat.hpp"
 
 
-WrongCat::WrongCat(void) :WrongAnimal(), type("WrongCat")
+WrongCat::WrongCat(void) :WrongAnimal()
 {
+        type = "WrongCat";
         std::cout << "WrongCat default constructor called" << std::endl;
 }
 
-WrongCat::WrongCat(const WrongCat& other) :WrongAnimal(other), type(other.type)
+WrongCat::WrongCat(const WrongCat& other) :WrongAnimal(other)
 {
+        type = other.type;
         std::cout << "WrongCat copy constructor called" << std::endl;
 }
 
@@ -30,9 +32,4 @@ WrongCat::~WrongCat(void)
 void    WrongCat::makeSound(void) const
 {
         std::cout << "meow.." << std::endl;
-}
-
-const std::string  WrongCat::getType(void) const
-{
-        return (type);
 }

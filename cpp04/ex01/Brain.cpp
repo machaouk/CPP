@@ -1,7 +1,7 @@
 #include "Brain.hpp"
 
 Brain::Brain(void)
-{
+{      
         std::cout << "Brain default constructor called" << std::endl;
 }
 

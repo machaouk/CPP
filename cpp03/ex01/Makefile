@@ -5,12 +5,15 @@ SRCS = main.cpp ClapTrap.cpp ScavTrap.cpp\
 OBJS = $(SRCS:.cpp=.o)
 
 CXX = c++
-CXX_FLAGS = -Wall -Wextra -Werror
+CXX_FLAGS = -Wall -Wextra -Werror #-std=c++98
 
 all:$(NAME)
 
 $(NAME): $(OBJS)
 	$(CXX) $(CXX_FLAGS) $(OBJS) -o $(NAME)
+
+%.o: %.cpp
+	$(CXX) $(CXX_FLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)

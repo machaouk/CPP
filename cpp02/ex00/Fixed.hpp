@@ -5,7 +5,6 @@
 #include <string.h>
 
 
-
 class   Fixed
 {
         private:

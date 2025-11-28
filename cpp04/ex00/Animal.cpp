@@ -27,8 +27,6 @@ Animal::~Animal(void)
         std::cout << "Animal destructor called" << std::endl;
 }
 
-
-
 void    Animal::makeSound(void) const
 {
         std::cout << "Animal sound.." << std::endl;

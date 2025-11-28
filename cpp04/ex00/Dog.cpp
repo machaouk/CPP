@@ -1,13 +1,15 @@
 #include "Dog.hpp"
 
 
-Dog::Dog(void) :Animal(), type("Dog")
+Dog::Dog(void) :Animal()
 {
+        type = "Dog";
         std::cout << "Dog default constructor called" << std::endl;
 }
 
-Dog::Dog(const Dog& other) :Animal(other), type(other.type)
+Dog::Dog(const Dog& other) :Animal(other)
 {
+        type = other.type;
         std::cout << "Dog copy constructor called" << std::endl;
 }
 
@@ -30,9 +32,4 @@ Dog::~Dog(void)
 void    Dog::makeSound(void) const
 {
         std::cout << "woof.." << std::endl;
-}
-
-const std::string  Dog::getType(void) const
-{
-        return (type);
 }

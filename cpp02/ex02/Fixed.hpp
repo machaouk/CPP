@@ -3,12 +3,8 @@
 
 #include <iostream>
 #include <string.h>
+#include <cmath> 
 
-
-
-// • The 4 increment/decrement (pre-increment and post-increment, pre-decrement and
-// post-decrement) operators, which will increase or decrease the fixed-point value by
-// the smallest representable ϵ, such that 1 + ϵ > 1.
 
 class   Fixed
 {

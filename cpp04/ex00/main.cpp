@@ -20,8 +20,7 @@ int main()
         delete i;
 
 
-        std::cout << std::endl;
-        std::cout << std::endl;
+        std::cout << std::endl << std::endl;
         std::cout << "Implementing WrongAnimal and WrongCat" << std::endl;
         std::cout <<  "           ------------" << std::endl;
 
