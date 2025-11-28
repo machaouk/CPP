@@ -1,16 +1,19 @@
-NAME = harl
+NAME = a.out
 
 SRCS = main.cpp Harl.cpp\
 
 OBJS = $(SRCS:.cpp=.o)
 
-CC = c++
-CFLAGS = -Wall -Wextra -Werror
+CXX = c++
+CXX_FLAGS = -Wall -Wextra -Werror #-std=c++98
 
 all:$(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+	$(CXX) $(CXX_FLAGS) $(OBJS) -o $(NAME)
+
+%.o: %.cpp
+	$(CXX) $(CXX_FLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)

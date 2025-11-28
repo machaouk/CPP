@@ -45,7 +45,7 @@ int     main(int argc, char **argv)
                 case 4:
                         std::cout << "[ ERROR ]" << std::endl;
                         h.complain(argv[1]);
-                        break;                
+                        break;
                 default:
                         std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
                         break;

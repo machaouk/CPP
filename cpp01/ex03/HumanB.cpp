@@ -1,7 +1,7 @@
 #include "HumanB.hpp"
 
 
-HumanB::HumanB(std::string m_name) : name(m_name), weapon(nullptr) {}
+HumanB::HumanB(std::string m_name) : name(m_name), weapon(NULL) {}
 
 void    HumanB::attack(void)
 {

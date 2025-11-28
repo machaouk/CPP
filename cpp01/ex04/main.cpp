@@ -32,19 +32,25 @@ int     main(int argc, char **argv)
         }
         std::ifstream oldfile(argv[1]);
         if(!oldfile)
-                return (1);
-        std::ofstream newfile("filereplace");
-        if(!newfile) 
-                return (1);
+        {
+                std::cout << "Error: can't open \"" << argv[1] << "\"" << std::endl;
+                return (0);
+        }
+        std::string f = argv[1];
+        std::string file = f + ".replace";
+        std::ofstream newfile(file.c_str());
+        if(!newfile)
+        {
+                std::cout << "Error: can't openbut  \'filereplace\"" << std::endl;
+                return (0);
+        }
         std::string     oldstr = argv[2];
         std::string     newstr = argv[3];
         std::string     line;
-        std::string     newline;
         while(std::getline(oldfile, line))
         {
-                newline = replace(line, newstr, oldstr);
-
-                newfile << newline << "\n"; 
+                newfile << replace(line, newstr, oldstr);
+                newfile << "\n";
         }
 
         return (0);

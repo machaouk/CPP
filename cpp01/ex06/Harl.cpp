@@ -28,22 +28,18 @@ void    Harl::error( void )
 
 void    Harl::complain( std::string level )
 {
-        static std::map<std::string, void (Harl::*)()> comp;
+        static std::string key[4] = {"DEBUG", "INFO", "WARNING","ERROR"};
+        static void (Harl::*value[])() = {&Harl::debug, &Harl::info, &Harl::warning, &Harl::error};
 
-        comp.insert({"DEBUG", &Harl::debug});
-        comp.insert({"INFO", &Harl::info});
-        comp.insert({"WARNING", &Harl::warning});
-        comp.insert({"ERROR", &Harl::error});
-
-       std::map<std::string, void (Harl::*)()>::iterator it = comp.begin();
-       while(it != comp.end())
+       int      i = 0;
+       while(i < 4)
        {
-                if(it->first == level)
+                if(key[i] == level)
                 {
-                        (this->*(it->second))();
+                        (this->*(value[i]))();
                         return ;
                 }
-                it++;
+                i++;
        }
        std::cout << "No matching Level!!" << std::endl;
        return ;

@@ -3,18 +3,14 @@
 //Valid Zzombie
 int     main()
 {
-        Zombie    *horde;
-        int             N;
-        int             i;
-      
-        N = 3;
-        horde = zombieHorde(N, "Walker");
-        if(horde == nullptr)
+        int       N = 3;
+        Zombie    *horde = zombieHorde(N, "Walker");
+        if(horde == NULL)
         {
                 std::cout << "ZombieHorde failed" << std::endl;
                 return (0);
         }
-        i = 0;
+        int i = 0;
         while(i < N)
         {
                 horde[i].announce();
@@ -25,7 +21,7 @@ int     main()
 }
 
 
-//Invalid N
+// Invalid N
 // int     main()
 // {
 //         Zombie    *horde;
@@ -34,7 +30,7 @@ int     main()
       
 //         N = -3;
 //         horde = zombieHorde(N, "Walker");
-//         if(horde == nullptr)
+//         if(horde == NULL)
 //         {
 //                 std::cout << "ZombieHorde failed" << std::endl;
 //                 return (0);
@@ -58,7 +54,7 @@ int     main()
       
 //         N = 6;
 //         horde = zombieHorde(N, "");
-//         if(horde == nullptr)
+//         if(horde == NULL)
 //         {
 //                 std::cout << "ZombieHorde failed" << std::endl;
 //                 return (0);

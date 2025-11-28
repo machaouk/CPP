@@ -6,16 +6,16 @@ Zombie* zombieHorde( int N, std::string name )
 {
         int     i;
 
-        if(N < 0)
+        if(N <= 0)
         {
-                std::cout << "invalid param" << std::endl;
-                return (nullptr);
+                std::cout << "invalid N" << std::endl;
+                return (NULL);
         }
         Zombie  *horde = new (std::nothrow) Zombie[N];
-        if(horde == nullptr)
+        if(horde == NULL)
         {
                 std::cout << "memory allocation failed" << std::endl;
-                return (nullptr);
+                return (NULL);
         }
         i = 0;
         while(i < N)

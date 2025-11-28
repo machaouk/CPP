@@ -2,13 +2,14 @@
 
 
 
-Zombie::Zombie(std::string m_name) : name {m_name} 
+Zombie::Zombie(std::string m_name) : name(m_name)
 {
+        std::cout << "The constructor called for \"" << name << "\"" << std::endl;
         return ;
 }
 
 Zombie::~Zombie(void) {
-        std::cout << name << std::endl;
+        std::cout << "The destructor called for \"" << name << "\"" << std::endl;
         return ;
 }
 
