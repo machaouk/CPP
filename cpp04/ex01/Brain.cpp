@@ -7,7 +7,12 @@ Brain::Brain(void)
 
 Brain::Brain(const Brain& other)
 {
-        (void)other;
+        int i = 0;
+        while(i < 100)
+        {
+                ideas[i] = other.ideas[i];
+                i++;
+        }
         std::cout << "Brain copy constructor called" << std::endl;
 }
 
@@ -15,8 +20,12 @@ Brain&   Brain::operator=(const Brain& other)
 {
         if(this != &other)
         {
-                // ideas = other.ideas;
-                (void)other;
+                int i = 0;
+                while(i < 100)
+                {
+                        ideas[i] = other.ideas[i];
+                        i++;
+                }
                 std::cout << "Brain copy assignment operator called" << std::endl;
         }
         return (*this);

@@ -1,14 +1,12 @@
 #include "WrongCat.hpp"
 
 
-WrongCat::WrongCat(void)
- : type("WrongCat")
+WrongCat::WrongCat(void) :WrongAnimal(), type("WrongCat")
 {
         std::cout << "WrongCat default constructor called" << std::endl;
 }
 
-WrongCat::WrongCat(const WrongCat& other)
- : type(other.type)
+WrongCat::WrongCat(const WrongCat& other) :WrongAnimal(other), type(other.type)
 {
         std::cout << "WrongCat copy constructor called" << std::endl;
 }
@@ -17,6 +15,7 @@ WrongCat&   WrongCat::operator=(const WrongCat& other)
 {
         if(this != &other)
         {
+                WrongAnimal::operator=(other);
                 type = other.type;
                 std::cout << "WrongCat copy assignment operator called" << std::endl;
         }
