@@ -61,7 +61,7 @@ bool    Form::getSigned(void) const
 void    Form::beSigned(const Bureaucrat& b)
 {
         issigned = false;
-        if(b.getGrade() <= egrade)
+        if(b.getGrade() <= sgrade)
                 issigned = true;
         else
                 throw Form::GradeTooLowException();
@@ -73,12 +73,12 @@ void    Form::beSigned(const Bureaucrat& b)
 
 Form::GradeTooLowException::GradeTooLowException(void)
 {
-        std::cout << "GradeTooLowException default constructor called" << std::endl;
+        // std::cout << "GradeTooLowException default constructor called" << std::endl;
 }
 
 Form::GradeTooLowException::~GradeTooLowException(void) throw()
 {
-        std::cout << "GradeTooLowException destructor called" << std::endl;
+        // std::cout << "GradeTooLowException destructor called" << std::endl;
 }
 
 const char* Form::GradeTooLowException::what() const throw()
@@ -91,12 +91,12 @@ const char* Form::GradeTooLowException::what() const throw()
 
 Form::GradeTooHighException::GradeTooHighException(void)
 {
-        std::cout << "GradeTooHighException default constructor called" << std::endl;
+        // std::cout << "GradeTooHighException default constructor called" << std::endl;
 }
 
 Form::GradeTooHighException::~GradeTooHighException(void) throw()
 {
-        std::cout << "GradeTooHighException destructor called" << std::endl;
+        // std::cout << "GradeTooHighException destructor called" << std::endl;
 }
 
 const char* Form::GradeTooHighException::what() const throw()

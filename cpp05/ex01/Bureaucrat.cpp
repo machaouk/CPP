@@ -66,12 +66,16 @@ void        Bureaucrat::decrementGrade(void)
 
 void    Bureaucrat::signForm(Form& f)
 {
-        f.beSigned(*this);
-        if(f.getSigned())
+        try
+        {
+                f.beSigned(*this);
                 std::cout << this->name << " signed " << f.getName() << std::endl;
-        else
+        }
+        catch(const std::exception& e)
+        {
                 std::cout << this->name << " couldn't sign "
-                 << f.getName() << " because HHH" <<std::endl;
+                 << f.getName() << " because " << e.what() << std::endl;
+        }        
 }
 
 
@@ -79,12 +83,12 @@ void    Bureaucrat::signForm(Form& f)
 
 Bureaucrat::GradeTooLowException::GradeTooLowException(void)
 {
-        std::cout << "GradeTooLowException default constructor called" << std::endl;
+        // std::cout << "GradeTooLowException default constructor called" << std::endl;
 }
 
 Bureaucrat::GradeTooLowException::~GradeTooLowException(void) throw()
 {
-        std::cout << "GradeTooLowException destructor called" << std::endl;
+        // std::cout << "GradeTooLowException destructor called" << std::endl;
 }
 
 const char* Bureaucrat::GradeTooLowException::what() const throw()
@@ -97,12 +101,12 @@ const char* Bureaucrat::GradeTooLowException::what() const throw()
 
 Bureaucrat::GradeTooHighException::GradeTooHighException(void)
 {
-        std::cout << "GradeTooHighException default constructor called" << std::endl;
+        // std::cout << "GradeTooHighException default constructor called" << std::endl;
 }
 
 Bureaucrat::GradeTooHighException::~GradeTooHighException(void) throw()
 {
-        std::cout << "GradeTooHighException destructor called" << std::endl;
+        // std::cout << "GradeTooHighException destructor called" << std::endl;
 }
 
 const char* Bureaucrat::GradeTooHighException::what() const throw()

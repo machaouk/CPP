@@ -2,23 +2,34 @@
 #include "Bureaucrat.hpp"
 
 
+// int main()
+// {
+//     try
+//     {
+//         Form f("InvalidForm", 2, 10);
+//         std::cout << "Form created" << std::endl;
+//     }
+//     catch (std::exception &e)
+//     {
+//         std::cout << "Caught exception: " << e.what() << std::endl;
+//     }
+//     return 0;
+// }
+
+
 int main()
 {
-    Form f("lol", 3, 3);
-    Bureaucrat x("Alice", 2);
+    Form f("ContractA", 3, 3);
+    Bureaucrat b("John", 5);
 
     try
     {
-        // f.beSigned(x);
-        x.signForm(f);
-        std::cout << "After signed " << std::endl;
+        b.signForm(f);
     }
     catch (std::exception &e)
     {
         std::cout << "Caught exception: " << e.what() << std::endl;
     }
-
-    // std::cout << x << std::endl;
     return 0;
 }
 
@@ -28,70 +39,34 @@ int main()
 
 // int main()
 // {
-//     Bureaucrat x("Alice", 1);
+//     Form f("ContractB", 5, 5);
+//     Bureaucrat b("Sarah", 3);
 
 //     try
 //     {
-//         x.incrementGrade(); // should fail
-//         std::cout << "here after incrementGrade" << std::endl;
+//         b.signForm(f);
 //     }
 //     catch (std::exception &e)
 //     {
 //         std::cout << "Caught exception: " << e.what() << std::endl;
 //     }
-
-//     std::cout << "here after catch" << std::endl;
 //     return 0;
 // }
-
-
 
 //////////////////////////////
 
 // int main()
 // {
-//     Bureaucrat x("Bob", 150);
+//     Form f("ContractC", 2, 2);
+//     Bureaucrat b("Mike", 10);
 
 //     try
 //     {
-//         x.decrementGrade(); // should fail
-//         std::cout << "here after decrementGrade" << std::endl;
+//         f.beSigned(b);
 //     }
 //     catch (std::exception &e)
 //     {
 //         std::cout << "Caught exception: " << e.what() << std::endl;
-//     }
-
-//     std::cout << "here after catch" << std::endl;
-//     return 0;
-// }
-
-
-// int main()
-// {
-//     try
-//     {
-//         Bureaucrat x("Dave", 0); // invalid
-//         std::cout << "Bureaucrat created" << std::endl;
-//     }
-//     catch (std::exception &e)
-//     {
-//         std::cout << "Caught exception: " << e.what() << std::endl;
-//     }
-//     return 0;
-// }
-
-
-// int main()
-// {
-//     try
-//     {
-//         Bureaucrat x("Frank", 1);
-//         x.incrementGrade();
-//     }
-//     catch (std::exception &e)
-//     {
-//         std::cout << "std::exception caught: " << e.what() << std::endl;
 //     }
 //     return 0;
 // }
