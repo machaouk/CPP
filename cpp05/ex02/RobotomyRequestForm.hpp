@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string.h>
 #include <exception>
+#include <cstdlib>
 #include "AForm.hpp"
 
 

@@ -6,10 +6,11 @@
 
 int main()
 {
-        RobotomyRequestForm f("TargetHOHO");
+        RobotomyRequestForm f("TargetHOHO4");
     try
     {
         Bureaucrat b("jak", 45);
+        f.beSigned(b);
         f.execute(b);
         std::cout << "Form created" << std::endl;
     }

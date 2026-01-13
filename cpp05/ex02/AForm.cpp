@@ -71,15 +71,9 @@ void    AForm::beSigned(const Bureaucrat& b)
 
 
 
-AForm::GradeTooLowException::GradeTooLowException(void)
-{
-        // std::cout << "GradeTooLowException default constructor called" << std::endl;
-}
+AForm::GradeTooLowException::GradeTooLowException(void){}
 
-AForm::GradeTooLowException::~GradeTooLowException(void) throw()
-{
-        // std::cout << "GradeTooLowException destructor called" << std::endl;
-}
+AForm::GradeTooLowException::~GradeTooLowException(void) throw(){}
 
 const char* AForm::GradeTooLowException::what() const throw()
 {
@@ -89,15 +83,9 @@ const char* AForm::GradeTooLowException::what() const throw()
 
 
 
-AForm::GradeTooHighException::GradeTooHighException(void)
-{
-        // std::cout << "GradeTooHighException default constructor called" << std::endl;
-}
+AForm::GradeTooHighException::GradeTooHighException(void){}
 
-AForm::GradeTooHighException::~GradeTooHighException(void) throw()
-{
-        // std::cout << "GradeTooHighException destructor called" << std::endl;
-}
+AForm::GradeTooHighException::~GradeTooHighException(void) throw(){}
 
 const char* AForm::GradeTooHighException::what() const throw()
 {
@@ -105,3 +93,12 @@ const char* AForm::GradeTooHighException::what() const throw()
 }
 
 
+
+AForm::NotSignedException::NotSignedException(void){}
+
+AForm::NotSignedException::~NotSignedException(void) throw(){}
+
+const char* AForm::NotSignedException::what() const throw()
+{
+        return ("Unsigned Form");
+}
