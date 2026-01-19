@@ -5,13 +5,17 @@
 #include <iostream>
 #include <string.h>
 #include <math.h>
+#include <cctype>
+#include <cstdlib>
+#include <exception>
+#include <limits>
+#include <iomanip> 
 
 class   ScalarConverter
 {
         public:
                 ScalarConverter(void);
                 ScalarConverter(const ScalarConverter& other);
-                ScalarConverter(const std::string v_name, int v_grade);
                 ScalarConverter&   operator=(const ScalarConverter& other);
                 ~ScalarConverter(void);
 
