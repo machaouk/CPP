@@ -7,7 +7,6 @@
 #include <math.h>
 #include <cctype>
 #include <cstdlib>
-#include <exception>
 #include <limits>
 #include <iomanip> 
 
