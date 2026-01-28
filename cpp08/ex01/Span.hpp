@@ -22,6 +22,14 @@ class   Span
                 unsigned int shortestSpan();
                 unsigned int longestSpan();
 
+                template <typename IT>
+                void    addNumbers(IT begin, IT end)
+                {
+                        if((std::distance(begin, end) + span.size()) >= N)
+                                throw SpanLimitException();
+                        std::copy(begin, end, std::back_inserter(span));
+                }
+
                 class SpanLimitException : public std::exception {
                         public:
                                 virtual const char* what() const throw() 

@@ -55,3 +55,4 @@ unsigned int    Span::longestSpan()
                 throw NoSpanException();
         return (*std::max_element(span.begin(), span.end()) - *std::min_element(span.begin(), span.end()));
 }
+
