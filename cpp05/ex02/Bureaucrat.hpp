@@ -15,6 +15,7 @@ class   Bureaucrat
                 int grade;
         public:
                 Bureaucrat(void);
+                Bureaucrat(const Bureaucrat& other);
                 Bureaucrat(const std::string v_name, int v_grade);
                 Bureaucrat&   operator=(const Bureaucrat& other);
                 ~Bureaucrat(void);

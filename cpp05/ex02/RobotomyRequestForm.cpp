@@ -6,10 +6,16 @@ RobotomyRequestForm::RobotomyRequestForm(void) :AForm("Robotomy Request Form", 7
         std::cout << "RobotomyRequestForm default constructor called" << std::endl;
 }
 
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm& other)
+:AForm(other) ,target(other.target)
+{
+        std::cout << "RobotomyRequestForm copy constructor called" << std::endl;
+}
+
 RobotomyRequestForm::RobotomyRequestForm(const std::string v_target)
 :AForm("Robotomy Request Form", 72, 45) ,target(v_target)
 {
-        std::cout << "RobotomyRequestForm copy constructor called" << std::endl;
+        std::cout << "RobotomyRequestForm constructor called" << std::endl;
 }
 
 RobotomyRequestForm&   RobotomyRequestForm::operator=(const RobotomyRequestForm& other)

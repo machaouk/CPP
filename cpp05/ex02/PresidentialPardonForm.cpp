@@ -6,9 +6,15 @@ PresidentialPardonForm::PresidentialPardonForm(void) :AForm("Presidential Pardon
         std::cout << "PresidentialPardonForm default constructor called" << std::endl;
 }
 
-PresidentialPardonForm::PresidentialPardonForm(const std::string v_target) :AForm("Presidential Pardon Form", 25, 5) ,target(v_target)
+PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm& other)
+:AForm(other) ,target(other.target)
 {
         std::cout << "PresidentialPardonForm copy constructor called" << std::endl;
+}
+
+PresidentialPardonForm::PresidentialPardonForm(const std::string v_target) :AForm("Presidential Pardon Form", 25, 5) ,target(v_target)
+{
+        std::cout << "PresidentialPardonForm constructor called" << std::endl;
 }
 
 PresidentialPardonForm&   PresidentialPardonForm::operator=(const PresidentialPardonForm& other)

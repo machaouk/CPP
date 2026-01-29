@@ -7,6 +7,12 @@ Form::Form(void)
         std::cout << "Form default constructor called" << std::endl;
 }
 
+Form::Form(const Form& other)
+:name(other.name), sgrade(other.sgrade), egrade(other.egrade), issigned(other.issigned)
+{
+        std::cout << "Form copy constructor called" << std::endl;
+}
+
 Form::Form(const std::string v_name, const int v_sgrade, const int v_egrade)
 :name(v_name), sgrade(v_sgrade), egrade(v_egrade)
 {
@@ -15,7 +21,7 @@ Form::Form(const std::string v_name, const int v_sgrade, const int v_egrade)
                 throw Form::GradeTooHighException();
         else if(v_sgrade > 150 || v_egrade > 150)
                 throw Form::GradeTooLowException();
-        std::cout << "Form copy constructor called" << std::endl;
+        std::cout << "Form Constructor called" << std::endl;
 }
 
 Form&   Form::operator=(const Form& other)
@@ -103,14 +109,5 @@ const char* Form::GradeTooHighException::what() const throw()
 {
         return ("Grade Too High");
 }
-
-
-// std::ostream& operator<< (std::ostream& out, const Form& b)
-// {
-//         out << b.getName() << ", bureaucrat grade  " << b.getGrade();
-
-//         return (out);
-// }
-
 
 

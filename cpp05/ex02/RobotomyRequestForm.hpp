@@ -13,13 +13,10 @@
 class RobotomyRequestForm : public AForm
 {
         private:
-                // const std::string name;
                 const std::string target;
-                // const int sgrade;
-                // const int egrade;
-                // bool issigned;
         public:
                 RobotomyRequestForm(void);
+                RobotomyRequestForm(const RobotomyRequestForm& other);
                 RobotomyRequestForm(const std::string target);
                 RobotomyRequestForm&   operator=(const RobotomyRequestForm& other);
                 ~RobotomyRequestForm(void);

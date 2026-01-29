@@ -7,6 +7,12 @@ AForm::AForm(void)
         std::cout << "AForm default constructor called" << std::endl;
 }
 
+AForm::AForm(const AForm& other)
+:name(other.name), sgrade(other.sgrade), egrade(other.egrade), issigned(other.issigned)
+{
+        std::cout << "AForm copy constructor called" << std::endl;
+}
+
 AForm::AForm(const std::string v_name, const int v_sgrade, const int v_egrade)
 :name(v_name), sgrade(v_sgrade), egrade(v_egrade)
 {
@@ -15,7 +21,7 @@ AForm::AForm(const std::string v_name, const int v_sgrade, const int v_egrade)
                 throw AForm::GradeTooHighException();
         else if(v_sgrade > 150 || v_egrade > 150)
                 throw AForm::GradeTooLowException();
-        std::cout << "AForm copy constructor called" << std::endl;
+        std::cout << "AForm constructor called" << std::endl;
 }
 
 AForm&   AForm::operator=(const AForm& other)

@@ -6,9 +6,15 @@ ShrubberyCreationForm::ShrubberyCreationForm(void) :AForm("Shrubbery Creation Fo
         std::cout << "ShrubberyCreationForm default constructor called" << std::endl;
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(const std::string v_target) :AForm("Shrubbery Creation Form", 145, 137), target(v_target)
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm& other)
+:AForm(other) ,target(other.target)
 {
         std::cout << "ShrubberyCreationForm copy constructor called" << std::endl;
+}
+
+ShrubberyCreationForm::ShrubberyCreationForm(const std::string v_target) :AForm("Shrubbery Creation Form", 145, 137), target(v_target)
+{
+        std::cout << "ShrubberyCreationForm constructor called" << std::endl;
 }
 
 ShrubberyCreationForm&   ShrubberyCreationForm::operator=(const ShrubberyCreationForm& other)

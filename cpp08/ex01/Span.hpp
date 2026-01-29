@@ -25,7 +25,7 @@ class   Span
                 template <typename IT>
                 void    addNumbers(IT begin, IT end)
                 {
-                        if((std::distance(begin, end) + span.size()) >= N)
+                        if((std::distance(begin, end) + span.size()) > N)
                                 throw SpanLimitException();
                         std::copy(begin, end, std::back_inserter(span));
                 }

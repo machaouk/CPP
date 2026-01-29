@@ -33,7 +33,7 @@ Span&    Span::operator=(const Span& other)
 
 void    Span::addNumber(unsigned int n)
 {
-        if(span.size() >= N)
+        if(span.size() > N)
                 throw SpanLimitException();
         span.push_back(n);
 }

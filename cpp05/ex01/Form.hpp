@@ -16,6 +16,7 @@ class   Form
                 bool issigned;
         public:
                 Form(void);
+                Form(const Form& other);
                 Form(const std::string v_name, const int v_sgrade, const int v_egrade);
                 Form&   operator=(const Form& other);
                 ~Form(void);

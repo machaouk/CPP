@@ -41,7 +41,7 @@ int     main(int argc, char **argv)
         std::ofstream newfile(file.c_str());
         if(!newfile)
         {
-                std::cout << "Error: can't openbut  \'filereplace\"" << std::endl;
+                std::cout << "Error: can't open  \'filereplace\"" << std::endl;
                 return (0);
         }
         std::string     oldstr = argv[2];

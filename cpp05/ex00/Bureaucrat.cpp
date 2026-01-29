@@ -7,15 +7,22 @@ Bureaucrat::Bureaucrat(void)
         std::cout << "Bureaucrat default constructor called" << std::endl;
 }
 
+Bureaucrat::Bureaucrat(const Bureaucrat& other)
+ :name(other.name), grade(other.grade)
+{
+        std::cout << "Bureaucrat copy constructor called" << std::endl;
+}
+
+
 Bureaucrat::Bureaucrat(const std::string v_name, int v_grade)
  :name(v_name)
 {
         if(v_grade < 1)
-                throw GradeTooHighException();
+                throw Bureaucrat::GradeTooHighException();
         else if(v_grade > 150)
-                throw GradeTooLowException();
+                throw Bureaucrat::GradeTooLowException();
         grade = v_grade;
-        std::cout << "Bureaucrat copy constructor called" << std::endl;
+        std::cout << "Constructor called." << std::endl;
 }
 
 Bureaucrat&   Bureaucrat::operator=(const Bureaucrat& other)
@@ -24,9 +31,9 @@ Bureaucrat&   Bureaucrat::operator=(const Bureaucrat& other)
         {
                 // name = other.name;
                 if(other.grade < 1)
-                        throw GradeTooHighException();
+                        throw Bureaucrat::GradeTooHighException();
                 else if(other.grade > 150)
-                        throw GradeTooLowException();
+                        throw Bureaucrat::GradeTooLowException();
                 grade = other.grade;
                 std::cout << "Bureaucrat copy assignment operator called" << std::endl;
         }
@@ -40,12 +47,12 @@ Bureaucrat::~Bureaucrat(void)
 }
 
 
-std::string     Bureaucrat::getName(void)
+std::string     Bureaucrat::getName(void) const 
 {
         return (name);
 }
 
-int     Bureaucrat::getGrade(void)
+int     Bureaucrat::getGrade(void) const 
 {
         return (grade);
 }
@@ -53,14 +60,14 @@ int     Bureaucrat::getGrade(void)
 void        Bureaucrat::incrementGrade(void)
 {
         if(grade == 1)
-                throw GradeTooHighException();
+                throw Bureaucrat::GradeTooHighException();
         grade--;
 }
 
 void        Bureaucrat::decrementGrade(void)
 {
         if(grade == 150)
-                throw GradeTooLowException();
+                throw Bureaucrat::GradeTooLowException();
         grade++;
 }
 
@@ -69,35 +76,37 @@ void        Bureaucrat::decrementGrade(void)
 
 
 
-GradeTooLowException::GradeTooLowException(void)
-{
-        std::cout << "GradeTooLowException default constructor called" << std::endl;
-}
+Bureaucrat::GradeTooLowException::GradeTooLowException(void){}
 
-GradeTooLowException::~GradeTooLowException(void)
-{
-        std::cout << "GradeTooLowException destructor called" << std::endl;
-}
+Bureaucrat::GradeTooLowException::~GradeTooLowException(void) throw(){}
 
-const char* GradeTooLowException::what() const noexcept
+const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
-        return ("GradeTooLowException");
+        return ("Grade Too Low");
 }
 
 
 
 
-GradeTooHighException::GradeTooHighException(void)
+Bureaucrat::GradeTooHighException::GradeTooHighException(void)
 {
         std::cout << "GradeTooHighException default constructor called" << std::endl;
 }
 
-GradeTooHighException::~GradeTooHighException(void)
+Bureaucrat::GradeTooHighException::~GradeTooHighException(void) throw()
 {
         std::cout << "GradeTooHighException destructor called" << std::endl;
 }
 
-const char* GradeTooHighException::what() const noexcept
+const char* Bureaucrat::GradeTooHighException::what() const throw()
 {
-        return ("GradeTooHighException");
+        return ("Grade Too High");
+}
+
+
+std::ostream& operator<< (std::ostream& out, const Bureaucrat& b)
+{
+        out << b.getName() << ", bureaucrat grade  " << b.getGrade();
+
+        return (out);
 }

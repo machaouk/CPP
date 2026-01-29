@@ -7,6 +7,12 @@ Bureaucrat::Bureaucrat(void)
         std::cout << "Bureaucrat default constructor called" << std::endl;
 }
 
+Bureaucrat::Bureaucrat(const Bureaucrat& other)
+ :name(other.name), grade(other.grade)
+{
+        std::cout << "Bureaucrat copy constructor called" << std::endl;
+}
+
 Bureaucrat::Bureaucrat(const std::string v_name, int v_grade)
  :name(v_name)
 {
@@ -15,7 +21,7 @@ Bureaucrat::Bureaucrat(const std::string v_name, int v_grade)
         else if(v_grade > 150)
                 throw Bureaucrat::GradeTooLowException();
         grade = v_grade;
-        std::cout << "Bureaucrat copy constructor called" << std::endl;
+        std::cout << "Bureaucrat constructor called" << std::endl;
 }
 
 Bureaucrat&   Bureaucrat::operator=(const Bureaucrat& other)

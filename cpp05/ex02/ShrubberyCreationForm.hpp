@@ -13,13 +13,10 @@
 class ShrubberyCreationForm : public AForm
 {
         private:
-                // const std::string name;
                 const std::string target;
-                // const int sgrade;
-                // const int egrade;
-                // bool issigned;
         public:
                 ShrubberyCreationForm(void);
+                ShrubberyCreationForm(const ShrubberyCreationForm& other);
                 ShrubberyCreationForm(const std::string target);
                 ShrubberyCreationForm&   operator=(const ShrubberyCreationForm& other);
                 ~ShrubberyCreationForm(void);

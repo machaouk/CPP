@@ -12,13 +12,10 @@
 class PresidentialPardonForm : public AForm
 {
         private:
-                // const std::string name;
                 const std::string target;
-                // const int sgrade;
-                // const int egrade;
-                // bool issigned;
         public:
                 PresidentialPardonForm(void);
+                PresidentialPardonForm(const PresidentialPardonForm& other);
                 PresidentialPardonForm(const std::string target);
                 PresidentialPardonForm&   operator=(const PresidentialPardonForm& other);
                 ~PresidentialPardonForm(void);
