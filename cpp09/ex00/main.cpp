@@ -10,6 +10,17 @@ int     main(int argc, char **argv)
                 return (0);
         }
         (void)argv;
-        BitcoinExchange btc("data.csv");
+        try
+        {
+                BitcoinExchange btc("data.csv");
+                std::cout << "-------------------------------------------\n";
+                btc.readDatabase(argv[1]);
+        }
+        catch(const std::exception& e)
+        {
+                std::cerr << e.what() << '\n';
+                std::cout << "here in main" << std::endl;
+        }
+        
         return (0);
 }

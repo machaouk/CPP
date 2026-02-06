@@ -6,7 +6,8 @@
 #include <fstream>
 #include <map>
 #include <cstdlib>
-
+#include <iomanip> 
+#include <utility>
 
 struct Date
 {
@@ -14,9 +15,11 @@ struct Date
         int     month;
         int     day;
         Date(int y, int m, int d);
+        bool operator<(const Date& other) const;
+        bool operator!=(const Date& other) const;
 };
 
-
+std::ostream& operator<<(std::ostream& out, const Date& date);
 
 class   BitcoinExchange
 {
@@ -30,7 +33,9 @@ class   BitcoinExchange
             BitcoinExchange(const BitcoinExchange& other);
             ~BitcoinExchange(void);
 
-
+            std::pair<Date, float>    parseKeyVal(std::string& line, char delimiter);
+            void readDatabase(const std::string& file);
+            void ExchangeValue(std::pair<Date, float>& pair);
 
         class BtcError : public std::exception {
                 private:

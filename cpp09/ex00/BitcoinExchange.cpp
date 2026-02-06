@@ -2,6 +2,32 @@
 
 Date::Date(int y, int m, int d) : year(y), month(m), day(d) {}
 
+bool Date::operator<(const Date& other) const
+{
+        if(this->year != other.year)
+                return (this->year < other.year);
+        if(this->month != other.month)
+                return (this->month < other.month);
+        return (this->day < other.day);
+}
+
+bool Date::operator!=(const Date& other) const
+{
+        if(this->year != other.year)
+                return (true);
+        if(this->month != other.month)
+                return (true);
+        if(this->day != other.day)
+                return (true);
+        return (false);
+}
+
+std::ostream& operator<<(std::ostream& out, const Date& date)
+{
+        out << date.year << "-" << std::setw(2) << std::setfill('0') << date.month << "-" << std::setw(2) << std::setfill('0') << date.day;
+        return (out);
+}
+
 BitcoinExchange::BitcoinExchange(const std::string& _csv)
 {
         std::ifstream datacsv(_csv.c_str());
@@ -9,34 +35,16 @@ BitcoinExchange::BitcoinExchange(const std::string& _csv)
                 throw BtcError("could not open file.");
         std::string     line;
         while(std::getline(datacsv, line))
-        {//2011-09-02,8.46
-                if(std::count(line.begin(), line.end(), ',') == 1)
+        {
+                if(!line.empty())
                 {
-                        char *end;
-                        long year, month, day;
-                        size_t pos = line.find(',');
-                        std::string key = line.substr(0, pos);
-                        if(std::count(key.begin(), key.end(), '-') == 2)
+                        try
                         {
-                                size_t y = key.find('-');
-                                year = std::strtol((key.substr(0, y)).c_str(), &end, 10);
-                                if(*end != '\0' || (year < 1 || year > 2027))
-                                        continue;
-                                size_t m = key.find('-', y + 1);
-                                month = std::strtol((key.substr(y + 1, m - y - 1)).c_str(), &end, 10);
-                                if(*end != '\0' || (month < 1 || month > 12))
-                                        continue;
-                                day = std::strtol((key.substr(m + 1)).c_str(), &end, 10);
-                                if(*end != '\0' || (day < 1 || day > 31))
-                                        continue;
+                                std::pair<Date, float> pair = parseKeyVal(line, ',');
+                                csv.insert(pair);
                         }
-                        float value = std::strtof((line.substr(pos + 1)).c_str(), &end);
-                        if(*end != '\0' || value < 0 || value > 100)
-                                continue;
-                        Date date(static_cast<int>(year), static_cast<int>(month), static_cast<int>(day));
-                        csv[date] = value;
+                        catch(const std::exception& e){continue;}
                 }
-                
         }
 }
 
@@ -49,6 +57,84 @@ BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange& other)
                 csv = other.csv;
         return (*this);
 }
+
+
+
+std::pair<Date, float>    BitcoinExchange::parseKeyVal(std::string& line, char delimiter)
+{
+        char *end;
+        long year, month, day;
+        if(std::count(line.begin(), line.end(), delimiter) != 1)
+                throw BtcError("bad input => " + line);
+        size_t pos = line.find(delimiter);
+
+        //key
+        std::string key = line.substr(0, pos);
+        if(std::count(key.begin(), key.end(), '-') == 2)
+        {
+                size_t y = key.find('-');
+                year = std::strtol((key.substr(0, y)).c_str(), &end, 10);
+                if(*end != '\0' || (year < 1 || year > 2027))
+                        throw BtcError("bad input => " + key);
+                size_t m = key.find('-', y + 1);
+                month = std::strtol((key.substr(y + 1, m - y - 1)).c_str(), &end, 10);
+                if(*end != '\0' || (month < 1 || month > 12))
+                        throw BtcError("bad input => " + key);
+                day = std::strtol((key.substr(m + 1)).c_str(), &end, 10);
+                if((*end != '\0' && !(delimiter == '|' && end[0] == ' ')) || day < 1 || day > 31)
+                        throw BtcError("bad input => " + key);
+        }
+
+        //value
+        float value = std::strtof((line.substr(pos + 1)).c_str(), &end);
+        if(*end != '\0' || value > 2147483647)
+                throw BtcError("invalid value [0-100].");
+        if(value < 0)
+                throw BtcError("not a positive number.");
+        if(delimiter == '|' && value > 100)
+                throw BtcError("too large a number.");
+
+        
+        Date date(static_cast<int>(year), static_cast<int>(month), static_cast<int>(day));
+        csv[date] = value;
+        return (std::pair<Date, float>(date, value));
+}
+
+
+void    BitcoinExchange::readDatabase(const std::string& file)
+{
+        std::ifstream filecsv(file.c_str());
+        if(!filecsv)
+                throw BtcError("could not open file.");
+        std::string     line;
+        while(std::getline(filecsv, line))
+        {
+                if(!line.empty())
+                {
+                        try
+                        {
+                                std::pair<Date, float> pair = parseKeyVal(line, '|');
+                                ExchangeValue(pair);
+                        }
+                        catch(const std::exception& e)
+                        {
+                                std::cerr << "Error: " << e.what() << '\n';
+                                continue;
+                        }
+                }
+        }
+}
+
+void    BitcoinExchange::ExchangeValue(std::pair<Date, float>& pair)
+{
+        std::map<Date, float>::iterator it = csv.lower_bound(pair.first);
+        if(it != csv.end()) it--;
+        else if(it != csv.begin() && it->first != pair.first) it--;
+
+        float value = pair.second * it->second;
+        std::cout << pair.first << " => " << pair.second << " = " << value << std::endl;
+}
+
 
 
 BitcoinExchange::BtcError::BtcError(const std::string& _msg) :msg(_msg){}
