@@ -56,7 +56,3 @@ void printContainer(const Container& container, const std::string& name)
 }
 
 
-void    PmergeMe::merge(void)
-{
-        
-}
