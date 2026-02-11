@@ -6,7 +6,6 @@ int     main(int argc, char **argv)
 {
         if(argc != 2)
                 return (0);
-        (void)argv;
         try
         {
                 RPN rpn;
@@ -15,7 +14,6 @@ int     main(int argc, char **argv)
         catch(const std::exception& e)
         {
                 std::cerr << e.what() << '\n';
-                std::cout << "here in main" << std::endl;
         }
         
         return (0);

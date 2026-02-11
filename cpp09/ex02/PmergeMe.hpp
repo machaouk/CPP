@@ -3,20 +3,28 @@
 
 
 #include <iostream>
+#include <sstream>
 #include <vector>
+#include <deque>
+#include <math.h>
+#include <limits>
 
 
 class   PmergeMe
 {
         private:
-                // std::stack<int> container;
+                std::vector<unsigned int> contrV;
+                std::deque <unsigned int> contrD;
+                PmergeMe(void);
 
         public:
-                PmergeMe(void);
+                PmergeMe::PmergeMe(int argc, char **argv);
                 PmergeMe(const PmergeMe& other);
                 PmergeMe&   operator=(const PmergeMe& other);
                 ~PmergeMe(void);
 
+                void    splitargs(const std::string& arg);
+                void    merge(void);
 
         class PmergeMeError : public std::exception {
                 private:
