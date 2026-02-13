@@ -59,9 +59,39 @@ class   PmergeMe
                         jacobsthal_numbers;
                         int u = 0; 
                         int uu = 1;
-                        
+                        int b;
+                        int oldb = 1;
+                        while(losers.size() > 0)
+                        {
+                                b = uu + 2 * u;
+                                u = uu; 
+                                uu = b;
+                                if(b <= losers.size())
+                                {
+                                        binarySearch(winners, losers[b-1]);
+                                        for(int j = b - 1; j < oldb; j--)
+                                        {
+                                                binarySearch(winners, losers[j-1]);
+                                        }
+                                }
+                        }
                 }
 
+                template <typename Container>
+                void    binarySearch(Container& list, unsigned int val)
+                {
+                        int left = 0;
+                        int right = list.size();
+                        while(left < right)
+                        {
+                                int mid = left + (right - left)/2;
+                                if(val > list[mid])
+                                        left = mid + 1;
+                                else
+                                        right = mid;
+                        }
+                        list.insert(list.begin() + left, val);
+                }
 
 
 
