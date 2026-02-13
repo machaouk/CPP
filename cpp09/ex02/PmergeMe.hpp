@@ -9,6 +9,7 @@
 #include <deque>
 #include <math.h>
 #include <limits>
+#include <sys/time.h>
 
 
 class   PmergeMe
@@ -19,61 +20,54 @@ class   PmergeMe
                 PmergeMe(void);
 
         public:
-                PmergeMe::PmergeMe(int argc, char **argv);
+                PmergeMe(int argc, char **argv);
                 PmergeMe(const PmergeMe& other);
                 PmergeMe&   operator=(const PmergeMe& other);
                 ~PmergeMe(void);
-
-
-                
+                void SortMe(void);
 
                 template <typename Container>
-                void    sortMains(const Container& list)
+                void    sortMains(Container& list)
                 {
-                        if(list.size() > 1)
+                        Container winners;
+                        Container losers;
+                        for(unsigned int i = 0; i < list.size(); i++)
                         {
-                                Container winners;
-                                Container losers;
-                                for(int i = 0; i < list.size(); i++)
+                                if((i+1) < list.size())
                                 {
-                                        if((i+1) < list.size())
-                                        {
-                                                if(list[i] > list[i + 1])
-                                                        std::swap(list[i],list[i + 1]);
-                                                winners.push_back(list[i + 1]);
-                                                losers.push_back(list[i]);
-                                                i++;
-                                        }
-                                        else
-                                                losers.push_back(list[i]);
+                                        if(list[i] > list[i + 1])
+                                                std::swap(list[i],list[i + 1]);
+                                        winners.push_back(list[i + 1]);
+                                        losers.push_back(list[i]);
+                                        i++;
                                 }
-                                sortMains(winners);
-                                insertoMains(winners, losers);
+                                else
+                                        losers.push_back(list[i]);
                         }
+                        if(winners.size() > 1)
+                                sortMains(winners);
+                        jacobsthal_Insertion(winners, losers);
+                        list.swap(winners);
                 }
 
 
                 template <typename Container>
-                void    insertoMains(Container& winners, Container& losers)
+                void    jacobsthal_Insertion(Container& winners, Container& losers)
                 {
-                        jacobsthal_numbers;
-                        int u = 0; 
-                        int uu = 1;
-                        int b;
-                        int oldb = 1;
-                        while(losers.size() > 0)
-                        {
-                                b = uu + 2 * u;
+                        unsigned int u = 0; 
+                        unsigned int uu = 1;
+                        unsigned int oldb = 0;
+                        while(oldb < losers.size())
+                        { 
+                                unsigned int b = uu + 2 * u;
                                 u = uu; 
                                 uu = b;
-                                if(b <= losers.size())
-                                {
-                                        binarySearch(winners, losers[b-1]);
-                                        for(int j = b - 1; j < oldb; j--)
-                                        {
-                                                binarySearch(winners, losers[j-1]);
-                                        }
-                                }
+
+                                unsigned int end = (b <= losers.size()) ? b : losers.size();
+                               
+                                for(unsigned int j = end; j > oldb; j--)
+                                        binarySearch(winners, losers[j-1]);
+                                oldb = end;
                         }
                 }
 
@@ -94,6 +88,18 @@ class   PmergeMe
                 }
 
 
+                template <typename Container>
+                void printContainer(const Container& container, const std::string& name)
+                {
+                    std::cout << name << ": ";
+                    for (unsigned int i = 0; i < container.size(); i++)
+                    {
+                        std::cout << container[i];
+                        if ((i + 1) != container.size())
+                            std::cout << " ";
+                    }
+                    std::cout << std::endl;
+                }
 
         class PmergeMeError : public std::exception {
                 private:

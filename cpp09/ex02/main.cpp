@@ -7,8 +7,9 @@ int main(int argc, char **argv)
                 return (0);
         try
         {
-                        PmergeMe a;
-        a.Psort(argc, argv);
+                PmergeMe a(argc, argv);
+                a.SortMe();
+                
         }
         catch(const std::exception& e)
         {

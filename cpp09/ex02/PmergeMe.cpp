@@ -23,7 +23,6 @@ PmergeMe::PmergeMe(int argc, char **argv)
                 if(!iss.eof())
                         throw PmergeMeError("Error: invalid number(unsigned int)");
         }
-        // printContainer(containerA, "A");
 }
 PmergeMe::PmergeMe(const PmergeMe& other) :contrV(other.contrV),contrD(other.contrD){}
 PmergeMe::~PmergeMe(void){}
@@ -42,17 +41,25 @@ PmergeMe::PmergeMeError::~PmergeMeError(void) throw(){}
 const char* PmergeMe::PmergeMeError::what() const throw()
 {return msg.c_str();}
 
-template <typename Container>
-void printContainer(const Container& container, const std::string& name)
+
+
+void PmergeMe::SortMe(void)
 {
-    std::cout << name << ": ";
-    for (typename Container::const_iterator it = container.begin(); it != container.end(); ++it)
-    {
-        std::cout << *it;
-        if ((it + 1) != container.end())
-            std::cout << " ";
-    }
-    std::cout << std::endl;
+        printContainer(contrD, "Before");
+
+        struct timeval Vstart, Vend;
+        gettimeofday(&Vstart, NULL);
+        sortMains(contrV);
+        gettimeofday(&Vend, NULL);
+        double Vtime_sec = (Vend.tv_sec - Vstart.tv_sec) + 
+                 (Vend.tv_usec - Vstart.tv_usec) / 1e6;
+
+        // clock_t Dstart = clock();
+        // sortMains(contrD);
+        // clock_t Dend = clock();
+        // double Dtime_sec = double(Dend - Dstart) / CLOCKS_PER_SEC;
+        
+        printContainer(contrD, "After");
+        std::cout << "Time to process a range of " << contrV.size() << " elements with std::vector : " << Vtime_sec << std::endl;
+        // std::cout << "Time to process a range of " << contrD.size() << " elements with std::deque : " << Dtime_sec << std::endl;
 }
-
-
