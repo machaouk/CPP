@@ -1,6 +1,5 @@
 #include "RPN.hpp"
 
-RPN::RPN(void){}
 RPN::RPN(const RPN& other) :container(other.container){}
 RPN::~RPN(void){}
 RPN& RPN::operator=(const RPN& other)
@@ -15,65 +14,64 @@ RPN::RpnError::~RpnError(void) throw(){}
 const char* RPN::RpnError::what() const throw()
 {return msg.c_str();}
 
-bool    isoperand(std::string& str)
+
+bool    isoperand(const std::string& str)
 {
         if(str.size() != 1 || str[0] < '0' || str[0] > '9')
                 return (false);
         return (true);
 }
 
-bool    isoperator(std::string& str)
+bool    isoperator(const std::string& str)
 {
         if(str.size() != 1 || (str[0] != '-' && str[0] != '+' && str[0] != '*' && str[0] != '/'))
                 return (false);
         return (true);
 }
 
-void    RPN::Rpncalculate(const std::string& rpn)
+RPN::RPN(const std::string& rpn)
 {
         if(rpn.empty())
-                throw RpnError("invalid operation!!");
-        std::vector<std::string> splitRpn;
-        std::string::size_type start = 0;
-        std::string::size_type pos = 0;
+                throw RpnError("Invalid operation!!");
+        std::stringstream ss(rpn);
+        std::string str;
 
-        while((pos = rpn.find(' ', start)) != std::string::npos)
+        while(ss >> str)
         {
-                splitRpn.push_back(rpn.substr(start, pos - start));
-                start = pos + 1;
-        }
-        splitRpn.push_back(rpn.substr(start));
-
-        if(splitRpn.size() < 3)
-                throw RpnError("invalid operation!!");
-
-        int a, b;
-        for(std::vector<std::string>::iterator it = splitRpn.begin(); it != splitRpn.end(); ++it)
-        {
-                if(isoperand(*it))
-                        container.push((*it)[0] - '0');
-                else if(isoperator(*it))
+                if(isoperand(str))
+                        container.push(str[0] - '0');
+                else if(isoperator(str))
                 {
+                        long a, b;
+                        long result = 0;
                         if(container.size() < 2)
-                                throw RpnError("invalid operation!!");
+                                throw RpnError("Invalid operation!!");
                         a = container.top();
                         container.pop();
                         b = container.top();
                         container.pop();
-                        if((*it)[0] == '+')
-                                container.push(b + a);
-                        if((*it)[0] == '-')
-                                container.push(b - a);
-                        if((*it)[0] == '*')
-                                container.push(b * a);
-                        if((*it)[0] == '/')
-                                container.push(b / a);                   
+                        if(str[0] == '+') result = b + a;
+                        if(str[0] == '-') result = b - a;
+                        if(str[0] == '*') result = b * a;
+                        if(str[0] == '/')
+                        {
+                                if(a == 0)
+                                        throw RpnError("Division par zero!?");
+                                result = b / a;                   
+                        }
+                        if(result > std::numeric_limits<int>::max() || result < std::numeric_limits<int>::min())
+                                throw RpnError("Overflow detected");
+                        container.push(static_cast<int>(result));
                 }
                 else
-                        throw RpnError("invalid args!!");
+                        throw RpnError("Invalid args!!!");
         }
         if(container.size() != 1)
-                throw RpnError("invalid operation!!");
-        std::cout << container.top() << std::endl;
-        container.pop();
+                throw RpnError("Invalid operation!!");
+}
+
+
+int    RPN::getResult(void)
+{
+        return(container.top());
 }

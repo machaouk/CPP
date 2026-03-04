@@ -6,6 +6,8 @@
 #include <stack>
 #include <string>
 #include <vector>
+#include <limits>
+#include <sstream>
 
 
 class   RPN
@@ -14,13 +16,12 @@ class   RPN
                 std::stack<int> container;
 
         public:
-                RPN(void);
+                RPN(const std::string& rpn);
                 RPN(const RPN& other);
                 RPN&   operator=(const RPN& other);
                 ~RPN(void);
 
-                void    Rpncalculate(const std::string& rpn);
-
+                int    getResult(void);
         class RpnError : public std::exception {
                 private:
                         const std::string msg;

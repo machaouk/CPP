@@ -9,13 +9,12 @@ int     main(int argc, char **argv)
         (void)argv;
         try
         {
-                RPN rpn;
-                rpn.Rpncalculate(argv[1]);
+                RPN rpn(argv[1]);
+                std::cout << rpn.getResult() << std::endl;
         }
         catch(const std::exception& e)
         {
-                std::cerr << e.what() << '\n';
-                std::cout << "here in main" << std::endl;
+                std::cerr << "Error: " << e.what() << std::endl;
         }
         
         return (0);

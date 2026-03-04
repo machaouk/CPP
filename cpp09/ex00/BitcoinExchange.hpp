@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <iomanip> 
 #include <utility>
+#include <climits>
 
 struct Date
 {
@@ -34,6 +35,7 @@ class   BitcoinExchange
             ~BitcoinExchange(void);
 
             std::pair<Date, float>    parseKeyVal(std::string& line, char delimiter);
+            bool isValidDate(int y, int m, int d);
             void readDatabase(const std::string& file);
             void ExchangeValue(std::pair<Date, float>& pair);
 

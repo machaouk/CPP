@@ -58,7 +58,14 @@ BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange& other)
         return (*this);
 }
 
-
+bool    BitcoinExchange::isValidDate(int y, int m, int d) {
+        if (y < 2009 || m < 1 || m > 12 || d < 1)
+            return false;
+        int months[] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+        if ((y % 4 == 0 && y % 100 != 0) || (y % 400 == 0))
+            months[1] = 29;
+        return d <= months[m - 1];
+}
 
 std::pair<Date, float>    BitcoinExchange::parseKeyVal(std::string& line, char delimiter)
 {
@@ -74,29 +81,30 @@ std::pair<Date, float>    BitcoinExchange::parseKeyVal(std::string& line, char d
         {
                 size_t y = key.find('-');
                 year = std::strtol((key.substr(0, y)).c_str(), &end, 10);
-                if(*end != '\0' || (year < 1 || year > 2027))
+                if(*end != '\0')
                         throw BtcError("bad input => " + key);
                 size_t m = key.find('-', y + 1);
                 month = std::strtol((key.substr(y + 1, m - y - 1)).c_str(), &end, 10);
-                if(*end != '\0' || (month < 1 || month > 12))
+                if(*end != '\0')
                         throw BtcError("bad input => " + key);
                 day = std::strtol((key.substr(m + 1)).c_str(), &end, 10);
-                if((*end != '\0' && !(delimiter == '|' && end[0] == ' ')) || day < 1 || day > 31)
+                if(*end != '\0' && !(delimiter == '|' && end[0] == ' '))
+                        throw BtcError("bad input => " + key);
+                if(!isValidDate(year, month, day))
                         throw BtcError("bad input => " + key);
         }
 
         //value
         float value = std::strtof((line.substr(pos + 1)).c_str(), &end);
-        if(*end != '\0' || value > 2147483647)
-                throw BtcError("invalid value [0-100].");
+        if(*end != '\0')
+                throw BtcError("invalid value [0-1000].");
+        else if((value > 2147483520.0f) || (delimiter == '|' && value > 1000))
+                throw BtcError("too large a number.");
         if(value < 0)
                 throw BtcError("not a positive number.");
-        if(delimiter == '|' && value > 100)
-                throw BtcError("too large a number.");
 
         
         Date date(static_cast<int>(year), static_cast<int>(month), static_cast<int>(day));
-        csv[date] = value;
         return (std::pair<Date, float>(date, value));
 }
 
@@ -107,6 +115,7 @@ void    BitcoinExchange::readDatabase(const std::string& file)
         if(!filecsv)
                 throw BtcError("could not open file.");
         std::string     line;
+        std::getline(filecsv, line);
         while(std::getline(filecsv, line))
         {
                 if(!line.empty())
@@ -128,9 +137,13 @@ void    BitcoinExchange::readDatabase(const std::string& file)
 void    BitcoinExchange::ExchangeValue(std::pair<Date, float>& pair)
 {
         std::map<Date, float>::iterator it = csv.lower_bound(pair.first);
-        if(it != csv.end()) it--;
-        else if(it != csv.begin() && it->first != pair.first) it--;
-
+        if (it == csv.end() || it->first != pair.first)
+        {
+                if (it != csv.begin())
+                        it--;
+                else
+                        throw BtcError("unfound Date");
+        }
         float value = pair.second * it->second;
         std::cout << pair.first << " => " << pair.second << " = " << value << std::endl;
 }
