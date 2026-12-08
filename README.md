@@ -32,4 +32,4 @@ Compiled with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 ## Author
 
-Made by [machaouk](https://github.com/songul24) as part of the 42 curriculum.
+Made by [machaouk](https://github.com/machaouk) as part of the 42 curriculum.
